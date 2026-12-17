@@ -466,6 +466,49 @@
       .modal, .modal.wide { max-width: none; max-height: 92vh; border-radius: 18px 18px 0 0; }
     }
 
+    /* ── Check-in / check-out and the profile (pasters with Check-in ON; profile for every paster) ── */
+    .brandbar { position: relative; z-index: 30; }
+    .prof {
+      display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 3px; max-width: 62vw;
+      border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; background: rgba(255, 255, 255, 0.14);
+      color: #ffffff; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    }
+    .prof .av { position: relative; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; background: #ffffff; color: var(--brand);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; }
+    .prof .dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; border: 2px solid #1e3a8a; }
+    .prof .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .prof .chev { width: 7px; height: 7px; flex: 0 0 7px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); margin: -3px 3px 0 1px; }
+    .pmenu { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; max-width: calc(100vw - 32px); background: var(--paper);
+      border-radius: 16px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35); overflow: hidden; color: var(--ink); z-index: 40; }
+    .pmenu .mh { display: flex; gap: 10px; align-items: center; padding: 13px 14px; background: var(--brand-soft); }
+    .pmenu .av2 { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; background: var(--grad); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+    .pmenu .mh b { display: block; font-size: 1rem; }
+    .pmenu .mh small { display: block; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+    .pmenu .st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 11px 14px 4px; }
+    .pmenu .st small { display: block; color: var(--muted); font-size: 0.74rem; }
+    .pmenu .st b { color: var(--ok); font-size: 0.98rem; }
+    .pmenu .ml { padding: 0 14px 11px; color: var(--muted); font-size: 0.8rem; border-bottom: 1px solid var(--line); }
+    .pmenu .pm-note { padding: 10px 14px; color: var(--ok); background: var(--ok-bg); font-size: 0.86rem; font-weight: 600; border-bottom: 1px solid var(--line); }
+    .pmenu .mi { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px;
+      border: 0; border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink); font-family: inherit; font-size: 0.98rem; font-weight: 600; text-align: left; cursor: pointer; }
+    .pmenu .mi select { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 0.95rem; font-weight: 600; text-align: right; max-width: 55%; }
+    .pmenu .mi.out { color: var(--err); border-bottom: 0; }
+    .pdim { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 25; }
+    #ciView { background: var(--paper); border-radius: 18px; padding: 22px 18px; box-shadow: var(--shadow); }
+    #ciView header h1 { margin-bottom: 4px; }
+    .ci-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+    .ci-sum div { background: var(--surface); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .ci-sum small { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    .ci-sum b { color: var(--brand); font-size: 1.05rem; }
+    .ci-note { margin: 12px 0 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    .ci-self { margin: 0 0 16px; }
+    .ci-prev { display: flex; align-items: center; gap: 14px; padding: 10px; border: 2px solid var(--line); border-radius: var(--radius-lg); }
+    .ci-prev img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: var(--surface); }
+    .ci-loc { margin: 0 0 18px !important; }
+    .ci-end { text-align: center; }
+    .ci-end h1 { margin: 4px 0 0; color: var(--brand); font-size: 1.55rem; }
+    .ci-end .tick { width: 64px; height: 64px; margin: 6px auto 12px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: flex; align-items: center; justify-content: center; }
+
     @media (prefers-reduced-motion: no-preference) {
       .done.show .tick { animation: pop 0.35s ease-out; }
       .modal-back:not([hidden]) .modal { animation: rise 0.2s ease-out; }
@@ -485,8 +528,24 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         <select id="langSel" aria-label="Language"></select>
       </label>
+      <button type="button" class="prof" id="profBtn" hidden aria-haspopup="true" aria-expanded="false">
+        <span class="av"><span id="profIni"></span><i class="dot" id="profDot" hidden></i></span><span class="pn" id="profName"></span><i class="chev" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="pmenu" id="profMenu" hidden role="menu">
+      <div class="mh"><span class="av2" id="pmIni"></span><div style="min-width:0"><b id="pmName"></b><small id="pmWho"></small></div></div>
+      <div id="pmCi" hidden>
+        <div class="st"><div><small data-i18n="ciInLbl"></small><b id="pmIn"></b></div><div><small data-i18n="ciWorkLbl"></small><b id="pmWork"></b></div><div><small data-i18n="ciEntLbl"></small><b id="pmEnt"></b></div></div>
+        <div class="ml" id="pmPlace"></div>
+      </div>
+      <div class="pm-note" id="pmNote" hidden></div>
+      <label class="mi"><span data-i18n="language"></span><select id="pmLang"></select></label>
+      <button type="button" class="mi" id="pmReport" data-i18n="tabReport"></button>
+      <button type="button" class="mi" id="pmRefresh" data-i18n="ciRefreshApp"></button>
+      <button type="button" class="mi out" id="pmOut" hidden data-i18n="ciCheckOut"></button>
     </div>
   </div>
+  <div class="pdim" id="profDim" hidden></div>
 
   <p class="boot" id="bootView" data-i18n="loading">लोड हो रहा है…</p>
 
@@ -523,6 +582,55 @@
     <button type="button" class="mini" id="pendingSend" data-i18n="sendNow"></button>
   </div>
 
+  <section id="ciView" hidden>
+    <div id="ciIn" hidden>
+      <header><h1 id="ciHello"></h1><p data-i18n="ciInSub"></p></header>
+      <div id="ciWho"></div>
+      <div class="field ci-self" id="ciInSelf">
+        <div class="capture">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <strong data-i18n="ciTakeSelfie"></strong>
+          <span class="sub" data-i18n="ciFrontCam"></span>
+          <input type="file" class="ciSelfInput" accept="image/*" capture="user" data-i18n-aria="ciTakeSelfie">
+        </div>
+        <div class="ci-prev" hidden>
+          <img alt="">
+          <span class="mini"><span data-i18n="ciRetake"></span><input type="file" class="ciSelfInput" accept="image/*" capture="user" data-i18n-aria="ciRetake"></span>
+        </div>
+      </div>
+      <div class="loc-line ci-loc" id="ciInLoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></div>
+      <button class="submit" id="ciInBtn" type="button" data-i18n="ciCheckIn"></button>
+      <div class="status" id="ciInStatus" role="status" aria-live="polite"></div>
+      <p class="ci-note" data-i18n="ciInNote"></p>
+    </div>
+    <div id="ciOut" hidden>
+      <header><h1 data-i18n="ciOutTitle"></h1><p data-i18n="ciOutSub"></p></header>
+      <div class="ci-sum"><div><small data-i18n="ciInLbl"></small><b id="ciOIn"></b></div><div><small data-i18n="ciHoursLbl"></small><b id="ciOHours"></b></div><div><small data-i18n="ciEntLbl"></small><b id="ciOEnt"></b></div></div>
+      <div class="field ci-self" id="ciOutSelf">
+        <div class="capture">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <strong data-i18n="ciTakeSelfie"></strong>
+          <span class="sub" data-i18n="ciFrontCam"></span>
+          <input type="file" class="ciSelfInput" accept="image/*" capture="user" data-i18n-aria="ciTakeSelfie">
+        </div>
+        <div class="ci-prev" hidden>
+          <img alt="">
+          <span class="mini"><span data-i18n="ciRetake"></span><input type="file" class="ciSelfInput" accept="image/*" capture="user" data-i18n-aria="ciRetake"></span>
+        </div>
+      </div>
+      <div class="loc-line ci-loc" id="ciOutLoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></div>
+      <button class="submit" id="ciOutBtn" type="button" data-i18n="ciCheckOut"></button>
+      <div class="status" id="ciOutStatus" role="status" aria-live="polite"></div>
+      <div style="text-align:center;margin-top:12px"><button type="button" class="mini" id="ciOutBack" data-i18n="ciNotNow"></button></div>
+    </div>
+    <div id="ciEnd" class="ci-end" hidden>
+      <div class="tick"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 data-i18n="ciEndTitle"></h1>
+      <p class="sub" id="ciEndSub" style="margin:4px 0 16px"></p>
+      <div class="ci-sum"><div><small data-i18n="ciInLbl"></small><b id="ciEIn"></b></div><div><small data-i18n="ciHoursLbl"></small><b id="ciEHours"></b></div><div><small data-i18n="ciEntLbl"></small><b id="ciEEnt"></b></div></div>
+      <p class="ci-note" data-i18n="ciEndNote"></p>
+    </div>
+  </section>
   <section id="formView" hidden>
     <header>
       <h1 data-i18n="formTitle">ट्रक ब्रांडिंग फ़ॉर्म</h1>
@@ -692,7 +800,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v34</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v35</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -781,6 +889,45 @@
 
   // Each key: [hi, en, kn, ta, te, mr, bn]
   var STR = {
+    // ── Check-in / check-out (pasters with Check-in ON) and the profile
+    ciHello:       ['नमस्ते, {n}', 'Hello, {n}', 'ನಮಸ್ಕಾರ, {n}', 'வணக்கம், {n}', 'నమస్తే, {n}', 'नमस्कार, {n}', 'নমস্কার, {n}'],
+    ciInSub:       ['आज का काम शुरू करने के लिए चेक-इन करें।', 'Check in to start today’s work.', 'ಇಂದಿನ ಕೆಲಸ ಆರಂಭಿಸಲು ಚೆಕ್-ಇನ್ ಮಾಡಿ.',
+                    'இன்றைய வேலையைத் தொடங்க செக்-இன் செய்யுங்கள்.', 'ఈరోజు పని మొదలుపెట్టడానికి చెక్-ఇన్ చేయండి.', 'आजचे काम सुरू करण्यासाठी चेक-इन करा.', 'আজকের কাজ শুরু করতে চেক-ইন করুন।'],
+    ciTakeSelfie:  ['सेल्फ़ी लें', 'Take selfie', 'ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ', 'செல்ஃபி எடுக்கவும்', 'సెల్ఫీ తీయండి', 'सेल्फी घ्या', 'সেলফি তুলুন'],
+    ciFrontCam:    ['सामने का कैमरा', 'Front camera', 'ಮುಂಭಾಗದ ಕ್ಯಾಮೆರಾ', 'முன் கேமரா', 'ముందు కెమెరా', 'समोरचा कॅमेरा', 'সামনের ক্যামেরা'],
+    ciRetake:      ['दोबारा लें', 'Retake', 'ಮತ್ತೆ ತೆಗೆಯಿರಿ', 'மீண்டும் எடு', 'మళ్ళీ తీయండి', 'पुन्हा घ्या', 'আবার তুলুন'],
+    ciCheckIn:     ['चेक-इन करें', 'Check in', 'ಚೆಕ್-ಇನ್ ಮಾಡಿ', 'செக்-இன் செய்', 'చెక్-ఇన్ చేయండి', 'चेक-इन करा', 'চেক-ইন করুন'],
+    ciCheckOut:    ['चेक-आउट करें', 'Check out', 'ಚೆಕ್-ಔಟ್ ಮಾಡಿ', 'செக்-அவுட் செய்', 'చెక్-అవుట్ చేయండి', 'चेक-आउट करा', 'চেক-আউট করুন'],
+    ciInNote:      ['चेक-इन के बाद फ़ॉर्म खुलेगा। मेरी रिपोर्ट कभी भी देख सकते हैं।', 'The form opens after you check in. My report works anytime.',
+                    'ಚೆಕ್-ಇನ್ ನಂತರ ಫಾರ್ಮ್ ತೆರೆಯುತ್ತದೆ. ನನ್ನ ವರದಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನೋಡಬಹುದು.', 'செக்-இன் செய்த பிறகு படிவம் திறக்கும். என் அறிக்கையை எப்போதும் பார்க்கலாம்.',
+                    'చెక్-ఇన్ తర్వాత ఫారం తెరుచుకుంటుంది. నా రిపోర్ట్ ఎప్పుడైనా చూడవచ్చు.', 'चेक-इन नंतर फॉर्म उघडेल. माझा रिपोर्ट कधीही पाहू शकता.', 'চেক-ইনের পরে ফর্ম খুলবে। আমার রিপোর্ট যেকোনো সময় দেখা যাবে।'],
+    ciOutTitle:    ['दिन खत्म करें', 'End your day', 'ದಿನ ಮುಗಿಸಿ', 'நாளை முடிக்கவும்', 'రోజు ముగించండి', 'दिवस संपवा', 'দিন শেষ করুন'],
+    ciOutSub:      ['आज का काम खत्म करने के लिए चेक-आउट करें।', 'Check out to end today’s work.', 'ಇಂದಿನ ಕೆಲಸ ಮುಗಿಸಲು ಚೆಕ್-ಔಟ್ ಮಾಡಿ.', 'இன்றைய வேலையை முடிக்க செக்-அவுட் செய்யுங்கள்.',
+                    'ఈరోజు పని ముగించడానికి చెక్-అవుట్ చేయండి.', 'आजचे काम संपवण्यासाठी चेक-आउट करा.', 'আজকের কাজ শেষ করতে চেক-আউট করুন।'],
+    ciInLbl:       ['चेक-इन', 'Checked in', 'ಚೆಕ್-ಇನ್', 'செக்-இன்', 'చెక్-ఇన్', 'चेक-इन', 'চেক-ইন'],
+    ciWorkLbl:     ['काम का समय', 'Working', 'ಕೆಲಸದ ಸಮಯ', 'வேலை நேரம்', 'పని సమయం', 'कामाचा वेळ', 'কাজের সময়'],
+    ciHoursLbl:    ['घंटे', 'Hours', 'ಗಂಟೆಗಳು', 'மணி நேரம்', 'గంటలు', 'तास', 'ঘণ্টা'],
+    ciEntLbl:      ['एंट्री', 'Entries', 'ಎಂಟ್ರಿಗಳು', 'பதிவுகள்', 'ఎంట్రీలు', 'एंट्री', 'এন্ট্রি'],
+    ciNotNow:      ['अभी नहीं — वापस जाएँ', 'Not now — go back', 'ಈಗ ಬೇಡ — ಹಿಂದೆ', 'இப்போது வேண்டாம் — திரும்பு', 'ఇప్పుడు కాదు — వెనక్కి', 'आत्ता नको — मागे जा', 'এখন না — ফিরে যান'],
+    ciEndTitle:    ['आज का दिन पूरा', 'Day ended', 'ದಿನ ಮುಗಿದಿದೆ', 'நாள் முடிந்தது', 'రోజు ముగిసింది', 'आजचा दिवस संपला', 'আজকের দিন শেষ'],
+    ciEndSub:      ['चेक-आउट {t} पर हुआ', 'Checked out at {t}', 'ಚೆಕ್-ಔಟ್ {t}', 'செக்-அவுட் {t}', 'చెక్-అవుట్ {t}', 'चेक-आउट {t} ला', 'চেক-আউট {t}'],
+    ciEndNote:     ['मेरी रिपोर्ट चालू है। फ़ॉर्म कल चेक-इन के बाद खुलेगा।', 'My report still works. The form opens again after tomorrow’s check-in.',
+                    'ನನ್ನ ವರದಿ ತೆರೆಯುತ್ತದೆ. ನಾಳೆ ಚೆಕ್-ಇನ್ ನಂತರ ಫಾರ್ಮ್ ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ.', 'என் அறிக்கை திறக்கும். நாளை செக்-இன் செய்த பிறகு படிவம் மீண்டும் திறக்கும்.',
+                    'నా రిపోర్ట్ పనిచేస్తుంది. రేపు చెక్-ఇన్ తర్వాత ఫారం మళ్ళీ తెరుచుకుంటుంది.', 'माझा रिपोर्ट चालू आहे. उद्या चेक-इन नंतर फॉर्म पुन्हा उघडेल.', 'আমার রিপোর্ট চালু আছে। কাল চেক-ইনের পরে ফর্ম আবার খুলবে।'],
+    ciNeedSelfie:  ['पहले सेल्फ़ी लें।', 'Take a selfie first.', 'ಮೊದಲು ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ.', 'முதலில் செல்ஃபி எடுக்கவும்.', 'ముందు సెల్ఫీ తీయండి.', 'आधी सेल्फी घ्या.', 'আগে সেলফি তুলুন।'],
+    ciChecking:    ['चेक-इन हो रहा है…', 'Checking in…', 'ಚೆಕ್-ಇನ್ ಆಗುತ್ತಿದೆ…', 'செக்-இன் ஆகிறது…', 'చెక్-ఇన్ అవుతోంది…', 'चेक-इन होत आहे…', 'চেক-ইন হচ্ছে…'],
+    ciCheckingOut: ['चेक-आउट हो रहा है…', 'Checking out…', 'ಚೆಕ್-ಔಟ್ ಆಗುತ್ತಿದೆ…', 'செக்-அவுட் ஆகிறது…', 'చెక్-అవుట్ అవుతోంది…', 'चेक-आउट होत आहे…', 'চেক-আউট হচ্ছে…'],
+    ciInDone:      ['चेक-इन हो गया ✓', 'Checked in ✓', 'ಚೆಕ್-ಇನ್ ಆಯಿತು ✓', 'செக்-இன் ஆனது ✓', 'చెక్-ఇన్ అయింది ✓', 'चेक-इन झाले ✓', 'চেক-ইন হয়েছে ✓'],
+    ciOutConfirm:  ['चेक-आउट के बाद आज फ़ॉर्म बंद हो जाएगा। अभी चेक-आउट करें?', 'After check-out the form closes for today. Check out now?',
+                    'ಚೆಕ್-ಔಟ್ ನಂತರ ಇಂದು ಫಾರ್ಮ್ ಮುಚ್ಚುತ್ತದೆ. ಈಗ ಚೆಕ್-ಔಟ್ ಮಾಡುವುದೇ?', 'செக்-அவுட் செய்த பிறகு இன்று படிவம் மூடப்படும். இப்போது செக்-அவுட் செய்யவா?',
+                    'చెక్-అవుట్ తర్వాత ఈరోజు ఫారం మూసివేయబడుతుంది. ఇప్పుడు చెక్-అవుట్ చేయాలా?', 'चेक-आउट नंतर आज फॉर्म बंद होईल. आता चेक-आउट करायचे?', 'চেক-আউটের পরে আজ ফর্ম বন্ধ হবে। এখন চেক-আউট করবেন?'],
+    ciNeedCheckIn: ['एंट्री भेजने से पहले चेक-इन करें।', 'Check in before sending entries.', 'ಎಂಟ್ರಿ ಕಳುಹಿಸುವ ಮೊದಲು ಚೆಕ್-ಇನ್ ಮಾಡಿ.', 'பதிவுகளை அனுப்புவதற்கு முன் செக்-இன் செய்யுங்கள்.',
+                    'ఎంట్రీలు పంపే ముందు చెక్-ఇన్ చేయండి.', 'एंट्री पाठवण्यापूर्वी चेक-इन करा.', 'এন্ট্রি পাঠানোর আগে চেক-ইন করুন।'],
+    ciRefreshApp:  ['ऐप रिफ़्रेश करें', 'Refresh app', 'ಆ್ಯಪ್ ರಿಫ್ರೆಶ್ ಮಾಡಿ', 'ஆப்பைப் புதுப்பிக்கவும்', 'యాప్ రిఫ్రెష్ చేయండి', 'ॲप रिफ्रेश करा', 'অ্যাপ রিফ্রেশ করুন'],
+    ciAllowedTxt:  ['आज admin ने बिना चेक-इन काम की अनुमति दी है', 'Your admin allowed you to work today without check-in', 'ಇಂದು ಚೆಕ್-ಇನ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡಲು ನಿಮ್ಮ ಅಡ್ಮಿನ್ ಅನುಮತಿಸಿದ್ದಾರೆ',
+                    'இன்று செக்-இன் இல்லாமல் வேலை செய்ய உங்கள் அட்மின் அனுமதித்துள்ளார்', 'ఈరోజు చెక్-ఇన్ లేకుండా పని చేయడానికి మీ అడ్మిన్ అనుమతించారు', 'आज चेक-इन शिवाय काम करण्याची परवानगी अ‍ॅडमिनने दिली आहे',
+                    'আজ চেক-ইন ছাড়া কাজ করার অনুমতি অ্যাডমিন দিয়েছেন'],
+    ciFreeTxt:     ['चेक-इन कल से शुरू होगा', 'Check-in starts from tomorrow', 'ಚೆಕ್-ಇನ್ ನಾಳೆಯಿಂದ ಆರಂಭ', 'செக்-இன் நாளை முதல் தொடங்கும்', 'చెక్-ఇన్ రేపటి నుండి మొదలవుతుంది', 'चेक-इन उद्यापासून सुरू होईल', 'চেক-ইন কাল থেকে শুরু হবে'],
     offlineTitle:  ['फ़ोन में सेव हो गया', 'Saved on phone', 'ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ', 'போனில் சேமிக்கப்பட்டது', 'ఫోన్‌లో సేవ్ అయింది', 'फोनमध्ये सेव्ह झाले', 'ফোনে সেভ হয়েছে'],
     savedOffline:  ['नेटवर्क नहीं है — एंट्री फ़ोन में सेव है। नेटवर्क आते ही अपने-आप जमा हो जाएगी।',
                     'No network — the entry is saved on this phone and will be sent automatically when the network is back.',
@@ -1167,6 +1314,7 @@
       if (typeof ent !== 'undefined' && ent.loaded && !el('repEntries').hidden) entLoad();
     }
     if (typeof state !== 'undefined' && state && state.up) renderPhotoUp();
+    if (typeof cio !== 'undefined' && cio) { profRender(); if (!el('ciView').hidden && cio.screen) ciRender(cio.screen); }
   }
 
   (function initLang() {
@@ -1364,13 +1512,23 @@
   });
 
   /* ───── Views ───── */
+  var curView = '';
   function showView(name) {
+    curView = name;
+    var gate = name === 'form' ? ciScreen() : '';          // check-in / check-out / day ended instead of the form
     el('bootView').hidden = name !== 'boot';
     el('linkView').hidden = name !== 'link';
     el('loginView').hidden = name !== 'login';
     el('appView').hidden = !(name === 'form' || name === 'done' || name === 'report');
-    el('formView').hidden = name !== 'form';
+    el('formView').hidden = name !== 'form' || !!gate;
+    el('ciView').hidden = !gate;
+    if (gate) ciRender(gate);
     el('doneView').classList.toggle('show', name === 'done');
+    // Paster app: the profile sits where "English" was (the language is inside it); everywhere else the language stays
+    var prof = link.kind === 'p' && !el('appView').hidden;
+    el('profBtn').hidden = !prof;
+    document.querySelector('.brand-right .lang').hidden = prof;
+    if (!prof) profClose();
     window.scrollTo(0, 0);
   }
 
@@ -1430,7 +1588,11 @@
       store('tb_last', { kind: kind, code: code });
       store('tb_last_' + kind, { kind: kind, code: code });
       if (!started) startPortal(res, code);
-      else if (res.kind === 'p') { el('whoVendor').textContent = res.vendor || '—'; el('whoEmail').textContent = res.email; link.vendor = res.vendor; }
+      else if (res.kind === 'p') {
+        el('whoVendor').textContent = res.vendor || '—'; el('whoEmail').textContent = res.email; link.vendor = res.vendor;
+        ciApply(res.ci);
+        if (curView === 'form') showView('form');            // the fresh answer may change check-in (opened from the saved copy)
+      }
     }, function (err) {
       if (err.server) { try { localStorage.removeItem(key); } catch (e) {} return showLinkError(''); }
       if (!started) showLinkError(' ' + t('firstOnline'));
@@ -1549,6 +1711,7 @@
     app.className = 'paster-mode';
     el('whoVendor').textContent = res.vendor || '—';
     el('whoEmail').textContent = res.email;
+    ciApply(res.ci);
     showView('form');
     showPane('form');
     refreshLocation().catch(function () {});
@@ -1628,6 +1791,12 @@
     locView = { kind: kind || '', key: key || '', text: text || '' };
     el('locLine').className = 'loc-line' + (kind ? ' ' + kind : '');
     el('locText').textContent = key ? (key === 'locErr' ? locationErrorText(lastLocErr) : t(key)) : text;
+    ['ciInLoc', 'ciOutLoc'].forEach(function (id) {          // same line on the check-in / check-out card
+      var c = el(id);
+      if (!c) return;
+      c.className = 'loc-line ci-loc' + (kind ? ' ' + kind : '');
+      c.querySelector('span').textContent = el('locText').textContent;
+    });
   }
 
   function locLabel(l) {
@@ -2068,6 +2237,7 @@
 
     var entry = {
       entryId: state.entryId || (state.entryId = newId()),      // same photo → same ID, so a retry is never saved twice
+      ci: 1,                                                     // this app knows check-in (the server checks it only for such apps)
       capturedAt: state.photoTime || Date.now(),
       accessCode: link.code,
       stickerType: ok.stickerType,
@@ -2117,6 +2287,7 @@
     apiUpload('submit', { data: entry }, heavy ? function (pct) { showUpload(pct); } : null).then(function (res) {
       setBusy(false);
       hideStatus();
+      if (cio.ci && cio.ci.on && !(res && res.repeated)) { cio.ci.entries = (cio.ci.entries || 0) + 1; profRender(); }
       showDone(vehicle, (res && res.vendor) || link.vendor,
         t('savedOk') + (res && res.duplicate ? ' ' + t('duplicateNote', { h: DUPLICATE_HOURS }) : ''), false);
       loadReport();
@@ -2130,6 +2301,10 @@
       }
       if (msg.indexOf('LOGIN_REQUIRED') !== -1) return loginExpired(link.code);
       if (msg.indexOf('LINK_INVALID') !== -1) return showLinkError(t('notSubmitted'));
+      if (msg.indexOf('CHECKIN_REQUIRED') !== -1 || msg.indexOf('CHECKED_OUT') !== -1) {   // check-in needed: the card comes, the filled form stays
+        hideStatus();
+        return ciRefresh(true);
+      }
       if (msg.indexOf('लोकेशन') !== -1) { hideStatus(); return openLocModal(); }
       showStatus('err', msg || t('submitFail'));
     });
@@ -2138,6 +2313,7 @@
 
   el('netRetry').addEventListener('click', function () {
     closeModal('netModal');
+    if (!el('ciView').hidden && cio.retry) { var f = cio.retry; cio.retry = null; return f(); }
     el('submitBtn').click();
   });
 
@@ -2269,6 +2445,255 @@
     showView('form');
   }
 
+  /* ───── Check-in / check-out (only pasters whose Check-in is ON) and the profile (every paster) ─────
+     The server sends ci with the link check: { on, name, day, state: none | in | out | allowed | free, inAt, outAt,
+     entries, selfieIn, locIn, selfieOut, locOut, cutHour, now }. Check-in OFF → the app works exactly as before. */
+  var cio = { ci: null, skew: 0, screen: '', want: '', busy: false, selfie: { in: '', out: '' }, selfieAt: { in: 0, out: 0 }, retry: null };
+  function ciNow() { return Date.now() + cio.skew; }
+  function ciPad(n) { return (n < 10 ? '0' : '') + n; }
+  /* The work day (India time), changing at cutHour (4 AM) like on the server */
+  function ciWorkDay(cut) {
+    var d = new Date(ciNow() + 19800000 - (cut || 0) * 3600000);
+    return d.getUTCFullYear() + '-' + ciPad(d.getUTCMonth() + 1) + '-' + ciPad(d.getUTCDate());
+  }
+  function ciTime(ms) {
+    if (!ms) return '—';
+    var d = new Date(Number(ms) + 19800000), h = d.getUTCHours(), m = d.getUTCMinutes();
+    return ((h % 12) || 12) + ':' + ciPad(m) + ' ' + (h < 12 ? 'AM' : 'PM');
+  }
+  function ciDur(ms) { var m = Math.max(0, Math.round(ms / 60000)); return Math.floor(m / 60) + 'h ' + ciPad(m % 60) + 'm'; }
+  function ciApply(c) {
+    cio.ci = c || null;
+    if (c && c.now) cio.skew = Number(c.now) - Date.now();
+    profRender();
+  }
+  /* What the check-in state is right now (a saved copy from yesterday counts as "not checked in") */
+  function ciState() {
+    var c = cio.ci;
+    if (link.kind !== 'p' || !c || !c.on) return '';
+    if (c.day && c.day !== ciWorkDay(c.cutHour)) return 'none';
+    return c.state || 'none';
+  }
+  /* Which card replaces the form: 'in' (check in), 'out' (check out, asked from the profile), 'end' (day ended), or '' */
+  function ciScreen() {
+    var st = ciState();
+    if (!st) return '';
+    if (cio.want === 'out' && st === 'in') return 'out';
+    if (st === 'none') return 'in';
+    if (st === 'out') return 'end';
+    return '';
+  }
+  function ciFirst(n) { return String(n || '').split(/\s+/)[0] || ''; }
+  function ciIni(n) { return String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '?'; }
+
+  function ciRender(screen) {
+    var c = cio.ci || {};
+    cio.screen = screen;
+    el('ciIn').hidden = screen !== 'in';
+    el('ciOut').hidden = screen !== 'out';
+    el('ciEnd').hidden = screen !== 'end';
+    var name = c.name || link.email;
+    if (screen === 'in') {
+      el('ciHello').textContent = t('ciHello', { n: ciFirst(name) });
+      var who = document.querySelector('#formView .who');
+      el('ciWho').innerHTML = '';
+      if (who) { var cp = who.cloneNode(true); cp.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); }); cp.style.marginBottom = '16px'; el('ciWho').appendChild(cp); }
+      el('ciInSelf').hidden = !c.selfieIn;
+      el('ciInLoc').hidden = !c.locIn;
+      ciSelfShow('in');
+      if (c.locIn && !(loc && Date.now() - loc.time < LOCATION_MAX_AGE_MS)) refreshLocation(false).catch(function () {});
+    } else if (screen === 'out') {
+      el('ciOIn').textContent = ciTime(c.inAt);
+      el('ciOHours').textContent = c.inAt ? ciDur(ciNow() - c.inAt) : '—';
+      el('ciOEnt').textContent = String(c.entries || 0);
+      el('ciOutSelf').hidden = !c.selfieOut;
+      el('ciOutLoc').hidden = !c.locOut;
+      ciSelfShow('out');
+      if (c.locOut && !(loc && Date.now() - loc.time < LOCATION_MAX_AGE_MS)) refreshLocation(false).catch(function () {});
+    } else if (screen === 'end') {
+      el('ciEndSub').textContent = t('ciEndSub', { t: ciTime(c.outAt) });
+      el('ciEIn').textContent = ciTime(c.inAt);
+      el('ciEHours').textContent = c.inAt && c.outAt ? ciDur(c.outAt - c.inAt) : '—';
+      el('ciEEnt').textContent = String(c.entries || 0);
+    }
+  }
+
+  /* ── Selfie: front camera, made small (a selfie only needs to show the face) ── */
+  function ciSelfShow(which) {
+    var box = el(which === 'in' ? 'ciInSelf' : 'ciOutSelf');
+    var url = cio.selfie[which];
+    box.querySelector('.capture').hidden = !!url;
+    box.querySelector('.ci-prev').hidden = !url;
+    if (url) box.querySelector('.ci-prev img').src = url;
+  }
+  document.querySelectorAll('.ciSelfInput').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var file = inp.files && inp.files[0];
+      inp.value = '';
+      if (!file) return;
+      var which = inp.closest('#ciOut') ? 'out' : 'in';
+      if (!/^image\//.test(file.type || 'image/')) return ciStatus(which, 'err', t('notPhoto'));
+      if (!isFresh(file)) return ciStatus(which, 'err', t('oldPhoto'));
+      ciStatus(which, '');
+      var url = URL.createObjectURL(file);
+      var done = function (src, w, h) {
+        var scale = Math.min(1, 640 / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
+        cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
+        if (src.close) try { src.close(); } catch (e) {}
+        URL.revokeObjectURL(url);
+        cio.selfie[which] = cv.toDataURL('image/jpeg', 0.8);
+        cio.selfieAt[which] = file.lastModified || Date.now();
+        ciSelfShow(which);
+      };
+      var viaImg = function () {
+        var img = new Image();
+        img.onload = function () { done(img, img.naturalWidth, img.naturalHeight); };
+        img.onerror = function () { URL.revokeObjectURL(url); ciStatus(which, 'err', t('photoReadFail')); };
+        img.src = url;
+      };
+      if (window.createImageBitmap) createImageBitmap(file).then(function (b) { done(b, b.width, b.height); }, viaImg);
+      else viaImg();
+    });
+  });
+  function ciStatus(which, kind, text) {
+    var s = el(which === 'in' ? 'ciInStatus' : 'ciOutStatus');
+    s.className = 'status' + (kind ? ' show ' + kind : '');
+    s.textContent = kind ? text : '';
+  }
+
+  /* ── Check in / check out ── */
+  el('ciInBtn').addEventListener('click', function () { ciSend('in'); });
+  el('ciOutBtn').addEventListener('click', function () { ciSend('out'); });
+  el('ciOutBack').addEventListener('click', function () { cio.want = ''; showView('form'); });
+  function ciSend(which) {
+    if (cio.busy) return;
+    var c = cio.ci || {};
+    var needSelfie = which === 'in' ? c.selfieIn : c.selfieOut, needLoc = which === 'in' ? c.locIn : c.locOut;
+    if (needSelfie && !cio.selfie[which]) { el(which === 'in' ? 'ciInSelf' : 'ciOutSelf').scrollIntoView({ behavior: 'smooth', block: 'center' }); return ciStatus(which, 'err', t('ciNeedSelfie')); }
+    if (which === 'out' && !confirm(t('ciOutConfirm'))) return;
+    if (!navigator.onLine) { cio.retry = function () { ciSend(which); }; ciStatus(which, ''); return openModal('netModal'); }
+    var btn = el(which === 'in' ? 'ciInBtn' : 'ciOutBtn');
+    var go = function (l) {
+      cio.busy = true; btn.disabled = true;
+      ciStatus(which, 'busy', t(which === 'in' ? 'ciChecking' : 'ciCheckingOut'));
+      api(which === 'in' ? 'checkin' : 'checkout', { code: link.code, data: {
+        selfie: needSelfie ? cio.selfie[which] : (cio.selfie[which] || ''),
+        loc: l ? { lat: l.lat, lng: l.lng, acc: l.acc, city: l.city, state: l.state, pincode: l.pincode } : null,
+        at: cio.selfieAt[which] || Date.now()
+      } }).then(function (nc) {
+        cio.busy = false; btn.disabled = false;
+        cio.selfie[which] = ''; cio.selfieAt[which] = 0; cio.want = '';
+        ciStatus(which, '');
+        ciApply(nc);
+        ciSaveCopy(nc);
+        showView('form');
+        if (which === 'in' && ciState() !== 'none') { showStatus('ok', t('ciInDone')); setTimeout(function () { if (el('status').textContent === t('ciInDone')) hideStatus(); }, 4000); }
+      }, function (err) {
+        cio.busy = false; btn.disabled = false;
+        if (!err.server) { cio.retry = function () { ciSend(which); }; ciStatus(which, ''); return openModal('netModal'); }   // network dropped
+        var msg = cleanError(err);
+        if (msg.indexOf('LOGIN_REQUIRED') !== -1) return loginExpired(link.code);
+        if (msg.indexOf('LINK_INVALID') !== -1) return showLinkError('');
+        if (msg.indexOf('लोकेशन') !== -1) { ciStatus(which, ''); return openLocModal(); }
+        if (msg.indexOf('SELFIE_NEEDED') !== -1) { cio.ci.selfieIn = cio.ci.selfieOut = true; ciRender(which === 'in' ? 'in' : 'out'); return ciStatus(which, 'err', t('ciNeedSelfie')); }
+        if (msg.indexOf('CHECKED_OUT') !== -1 || msg.indexOf('CHECKIN_REQUIRED') !== -1) { ciStatus(which, ''); return ciRefresh(true); }
+        ciStatus(which, 'err', msg.replace(/^[A-Z_]+:\s*/, '') || t('submitFail'));
+      });
+    };
+    if (needLoc) {
+      ciStatus(which, 'busy', t('locChecking'));
+      refreshLocation(true).then(go, function (err) { lastLocErr = err || 'nobrowser'; ciStatus(which, ''); openLocModal(); });
+    } else go(loc && Date.now() - loc.time < LOCATION_MAX_AGE_MS ? loc : null);   // location only if it is already here
+  }
+  /* The saved copy used to open the app at once (so it opens on the right card next time) */
+  function ciSaveCopy(nc) {
+    try { var key = 'tb_portal_p_' + link.code, cp = recall(key); if (cp) { cp.ci = nc; store(key, cp); } } catch (e) {}
+  }
+  /* Ask the server again (a new day, or the server said "check in first") */
+  var ciAsking = false;
+  function ciRefresh(show) {
+    if (ciAsking || link.kind !== 'p' || !navigator.onLine) return;
+    ciAsking = true;
+    api('portal', { kind: 'p', code: link.code }).then(function (res) {
+      ciAsking = false;
+      if (res.needLogin) return loginExpired(link.code);
+      ciApply(res.ci);
+      ciSaveCopy(res.ci);
+      if (curView === 'form' || show) { showView('form'); if (show && ciScreen() === 'in') ciStatus('in', 'err', t('ciNeedCheckIn')); }
+    }, function (err) {
+      ciAsking = false;
+      if (err.server && cleanError(err).indexOf('LINK_INVALID') !== -1) showLinkError('');
+    });
+  }
+  /* Back to the app after a while (maybe the next day): check again */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || !cio.ci || !cio.ci.on) return;
+    if (cio.ci.day && cio.ci.day !== ciWorkDay(cio.ci.cutHour)) ciRefresh(false);
+    else profRender();
+  });
+
+  /* ── Profile (in place of the language button) ── */
+  (function () {
+    var sel = el('pmLang');
+    LANGS.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o); });
+    sel.value = lang;
+    sel.addEventListener('change', function () {
+      lang = sel.value;
+      el('langSel').value = lang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang();
+    });
+  })();
+  function profRender() {
+    if (!el('profBtn')) return;
+    var c = cio.ci || {};
+    var name = c.name || (link.email ? link.email.split('@')[0] : '');
+    el('profIni').textContent = ciIni(name);
+    el('profName').textContent = ciFirst(name);
+    el('pmIni').textContent = ciIni(name);
+    el('pmName').textContent = name;
+    el('pmWho').textContent = [link.email, link.vendor].filter(Boolean).join(' · ');
+    el('pmLang').value = lang;
+    var st = ciState();
+    el('profDot').hidden = st !== 'in';
+    el('pmCi').hidden = !(st && c.inAt && (st === 'in' || st === 'out' || st === 'allowed'));
+    if (!el('pmCi').hidden) {
+      el('pmIn').textContent = ciTime(c.inAt);
+      el('pmWork').textContent = ciDur((c.outAt || ciNow()) - c.inAt);
+      el('pmEnt').textContent = String(c.entries || 0);
+      el('pmPlace').textContent = c.inPlace || '';
+      el('pmPlace').hidden = !c.inPlace;
+    }
+    el('pmNote').hidden = !(st === 'allowed' || st === 'free');
+    if (st === 'allowed') el('pmNote').textContent = t('ciAllowedTxt');
+    else if (st === 'free') el('pmNote').textContent = t('ciFreeTxt');
+    el('pmOut').hidden = st !== 'in';
+  }
+  function profOpen() { profRender(); el('profMenu').hidden = false; el('profDim').hidden = false; el('profBtn').setAttribute('aria-expanded', 'true'); }
+  function profClose() {
+    if (!el('profMenu')) return;
+    el('profMenu').hidden = true; el('profDim').hidden = true;
+    if (el('profBtn')) el('profBtn').setAttribute('aria-expanded', 'false');
+  }
+  el('profBtn').addEventListener('click', function () { if (el('profMenu').hidden) profOpen(); else profClose(); });
+  el('profDim').addEventListener('click', profClose);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') profClose(); });
+  el('pmReport').addEventListener('click', function () { profClose(); showPane('report'); });
+  el('pmRefresh').addEventListener('click', function () { profClose(); location.reload(); });
+  el('pmOut').addEventListener('click', function () {
+    profClose();
+    cio.want = 'out';
+    showPane('form');
+    if (curView === 'done') resetForm();               // from the "saved" screen: a clean form behind the check-out card
+    else showView('form');
+  });
+  setInterval(function () {                           // working hours on the profile / check-out card stay current
+    if (document.hidden || !cio.ci || !cio.ci.on) return;
+    if (!el('profMenu').hidden) profRender();
+    if (!el('ciOut').hidden && cio.ci.inAt) el('ciOHours').textContent = ciDur(ciNow() - cio.ci.inAt);
+  }, 30000);
   /* ───── Report ───── */
   function hEl(tag, attrs, kids) {
     var n = document.createElement(tag);
