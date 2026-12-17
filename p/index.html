@@ -468,16 +468,17 @@
 
     /* ── Check-in / check-out and the profile (pasters with Check-in ON; profile for every paster) ── */
     .brandbar { position: relative; z-index: 30; }
+    .brand-right { margin-left: auto; }
+    /* Profile: a round button with a person icon, on the right of the logo (green dot = checked in) */
     .prof {
-      display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 3px; max-width: 62vw;
+      display: inline-flex; align-items: center; justify-content: center; padding: 3px; flex: 0 0 auto;
       border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; background: rgba(255, 255, 255, 0.14);
-      color: #ffffff; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      color: #ffffff; font-family: inherit; cursor: pointer;
     }
-    .prof .av { position: relative; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; background: #ffffff; color: var(--brand);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; }
-    .prof .dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; border: 2px solid #1e3a8a; }
-    .prof .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .prof .chev { width: 7px; height: 7px; flex: 0 0 7px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); margin: -3px 3px 0 1px; }
+    .prof .av { position: relative; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; background: #ffffff; color: var(--brand);
+      display: inline-flex; align-items: center; justify-content: center; }
+    .prof .av svg { width: 22px; height: 22px; }
+    .prof .dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid #1e3a8a; }
     .pmenu { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; max-width: calc(100vw - 32px); background: var(--paper);
       border-radius: 16px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35); overflow: hidden; color: var(--ink); z-index: 40; }
     .pmenu .mh { display: flex; gap: 10px; align-items: center; padding: 13px 14px; background: var(--brand-soft); }
@@ -528,8 +529,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         <select id="langSel" aria-label="Language"></select>
       </label>
-      <button type="button" class="prof" id="profBtn" hidden aria-haspopup="true" aria-expanded="false">
-        <span class="av"><span id="profIni"></span><i class="dot" id="profDot" hidden></i></span><span class="pn" id="profName"></span><i class="chev" aria-hidden="true"></i>
+      <button type="button" class="prof" id="profBtn" hidden aria-haspopup="true" aria-expanded="false" aria-label="Profile">
+        <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><i class="dot" id="profDot" hidden></i></span>
       </button>
     </div>
     <div class="pmenu" id="profMenu" hidden role="menu">
@@ -800,7 +801,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v35</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v36</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -2650,8 +2651,7 @@
     if (!el('profBtn')) return;
     var c = cio.ci || {};
     var name = c.name || (link.email ? link.email.split('@')[0] : '');
-    el('profIni').textContent = ciIni(name);
-    el('profName').textContent = ciFirst(name);
+    el('profBtn').setAttribute('aria-label', name || 'Profile');
     el('pmIni').textContent = ciIni(name);
     el('pmName').textContent = name;
     el('pmWho').textContent = [link.email, link.vendor].filter(Boolean).join(' · ');
