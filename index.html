@@ -495,6 +495,10 @@
     .pmenu .mi.out { color: var(--err); border-bottom: 0; }
     .pdim { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 25; }
     #ciView { background: var(--paper); border-radius: 18px; padding: 22px 18px; box-shadow: var(--shadow); }
+    /* Before check-in the app does not open: only the check-in card (no Fill form / My report, no report beside it) */
+    #appView.ci-lock .pane-tabs, #appView.ci-lock #reportPane { display: none !important; }
+    #appView.ci-lock #formPane { display: block !important; }
+    @media (min-width: 1000px) { #appView.paster-mode.ci-lock .layout { grid-template-columns: minmax(340px, 520px); justify-content: center; } }
     #ciView header h1 { margin-bottom: 4px; }
     .ci-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
     .ci-sum div { background: var(--surface); border-radius: 12px; padding: 10px 6px; text-align: center; }
@@ -800,7 +804,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v36</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v37</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -898,9 +902,8 @@
     ciRetake:      ['दोबारा लें', 'Retake', 'ಮತ್ತೆ ತೆಗೆಯಿರಿ', 'மீண்டும் எடு', 'మళ్ళీ తీయండి', 'पुन्हा घ्या', 'আবার তুলুন'],
     ciCheckIn:     ['चेक-इन करें', 'Check in', 'ಚೆಕ್-ಇನ್ ಮಾಡಿ', 'செக்-இன் செய்', 'చెక్-ఇన్ చేయండి', 'चेक-इन करा', 'চেক-ইন করুন'],
     ciCheckOut:    ['चेक-आउट करें', 'Check out', 'ಚೆಕ್-ಔಟ್ ಮಾಡಿ', 'செக்-அவுட் செய்', 'చెక్-అవుట్ చేయండి', 'चेक-आउट करा', 'চেক-আউট করুন'],
-    ciInNote:      ['चेक-इन के बाद फ़ॉर्म खुलेगा। मेरी रिपोर्ट कभी भी देख सकते हैं।', 'The form opens after you check in. My report works anytime.',
-                    'ಚೆಕ್-ಇನ್ ನಂತರ ಫಾರ್ಮ್ ತೆರೆಯುತ್ತದೆ. ನನ್ನ ವರದಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನೋಡಬಹುದು.', 'செக்-இன் செய்த பிறகு படிவம் திறக்கும். என் அறிக்கையை எப்போதும் பார்க்கலாம்.',
-                    'చెక్-ఇన్ తర్వాత ఫారం తెరుచుకుంటుంది. నా రిపోర్ట్ ఎప్పుడైనా చూడవచ్చు.', 'चेक-इन नंतर फॉर्म उघडेल. माझा रिपोर्ट कधीही पाहू शकता.', 'চেক-ইনের পরে ফর্ম খুলবে। আমার রিপোর্ট যেকোনো সময় দেখা যাবে।'],
+    ciInNote:      ['चेक-इन के बाद ही ऐप खुलेगा।', 'The app opens only after you check in.', 'ಚೆಕ್-ಇನ್ ನಂತರವೇ ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ.', 'செக்-இன் செய்த பிறகுதான் ஆப் திறக்கும்.',
+                    'చెక్-ఇన్ తర్వాతే యాప్ తెరుచుకుంటుంది.', 'चेक-इन नंतरच ॲप उघडेल.', 'চেক-ইনের পরেই অ্যাপ খুলবে।'],
     ciOutTitle:    ['दिन खत्म करें', 'End your day', 'ದಿನ ಮುಗಿಸಿ', 'நாளை முடிக்கவும்', 'రోజు ముగించండి', 'दिवस संपवा', 'দিন শেষ করুন'],
     ciOutSub:      ['आज का काम खत्म करने के लिए चेक-आउट करें।', 'Check out to end today’s work.', 'ಇಂದಿನ ಕೆಲಸ ಮುಗಿಸಲು ಚೆಕ್-ಔಟ್ ಮಾಡಿ.', 'இன்றைய வேலையை முடிக்க செக்-அவுட் செய்யுங்கள்.',
                     'ఈరోజు పని ముగించడానికి చెక్-అవుట్ చేయండి.', 'आजचे काम संपवण्यासाठी चेक-आउट करा.', 'আজকের কাজ শেষ করতে চেক-আউট করুন।'],
@@ -1522,6 +1525,9 @@
     el('appView').hidden = !(name === 'form' || name === 'done' || name === 'report');
     el('formView').hidden = name !== 'form' || !!gate;
     el('ciView').hidden = !gate;
+    var lock = gate === 'in';                                // not checked in yet: nothing else of the app opens
+    el('appView').classList.toggle('ci-lock', lock);
+    if (lock && el('appView').classList.contains('tab-report')) showPane('form');
     if (gate) ciRender(gate);
     el('doneView').classList.toggle('show', name === 'done');
     // Paster app: the profile sits where "English" was (the language is inside it); everywhere else the language stays
@@ -2669,6 +2675,7 @@
     if (st === 'allowed') el('pmNote').textContent = t('ciAllowedTxt');
     else if (st === 'free') el('pmNote').textContent = t('ciFreeTxt');
     el('pmOut').hidden = st !== 'in';
+    el('pmReport').hidden = st === 'none';                   // before check-in the report does not open either
   }
   function profOpen() { profRender(); el('profMenu').hidden = false; el('profDim').hidden = false; el('profBtn').setAttribute('aria-expanded', 'true'); }
   function profClose() {
@@ -2679,7 +2686,7 @@
   el('profBtn').addEventListener('click', function () { if (el('profMenu').hidden) profOpen(); else profClose(); });
   el('profDim').addEventListener('click', profClose);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') profClose(); });
-  el('pmReport').addEventListener('click', function () { profClose(); showPane('report'); });
+  el('pmReport').addEventListener('click', function () { profClose(); if (ciState() === 'none') return; showPane('report'); });
   el('pmRefresh').addEventListener('click', function () { profClose(); location.reload(); });
   el('pmOut').addEventListener('click', function () {
     profClose();
