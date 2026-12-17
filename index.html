@@ -509,6 +509,20 @@
     .ci-prev { display: flex; align-items: center; gap: 14px; padding: 10px; border: 2px solid var(--line); border-radius: var(--radius-lg); }
     .ci-prev img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: var(--surface); }
     .ci-loc { margin: 0 0 18px !important; }
+    /* Selfie: the front camera opens inside the app (works the same on every phone) */
+    .scam { position: fixed; inset: 0; z-index: 300; background: #000; }
+    .scam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .scam-ring { position: absolute; top: 44%; left: 50%; width: 62vmin; height: 78vmin; transform: translate(-50%, -50%); border: 3px solid rgba(255, 255, 255, 0.75); border-radius: 50%; pointer-events: none; }
+    .scam-msg { position: absolute; top: 18px; left: 16px; right: 16px; margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 0.95rem; text-align: center; }
+    .scam-bar { position: absolute; left: 0; right: 0; bottom: 70px; display: flex; align-items: center; justify-content: space-around; }
+    .scam-shot { width: 76px; height: 76px; border-radius: 50%; border: 5px solid #fff; background: rgba(255, 255, 255, 0.25); cursor: pointer; }
+    .scam-shot:active { background: #fff; }
+    .scam-shot:disabled { opacity: 0.4; }
+    .scam-x { width: 50px; height: 50px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.2); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+    .scam-sp { width: 50px; }
+    .scam-alt { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); overflow: hidden; padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+    .scam-alt input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; font-size: 0; }
     .ci-end { text-align: center; }
     .ci-end h1 { margin: 4px 0 0; color: var(--brand); font-size: 1.55rem; }
     .ci-end .tick { width: 64px; height: 64px; margin: 6px auto 12px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: flex; align-items: center; justify-content: center; }
@@ -804,7 +818,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v37</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v38</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -844,6 +858,19 @@
     <a class="dl" id="pDl" href="#" target="_blank" rel="noopener" data-i18n="dlPhoto"></a>
     <button type="button" class="nav" id="pNext" aria-label="Next">›</button>
   </div>
+</div>
+
+<!-- Selfie camera (front camera inside the app) -->
+<div class="scam" id="selfieCam" hidden role="dialog" aria-modal="true">
+  <video id="scamVideo" autoplay playsinline muted></video>
+  <div class="scam-ring" aria-hidden="true"></div>
+  <p class="scam-msg" id="scamMsg" hidden></p>
+  <div class="scam-bar">
+    <button type="button" class="scam-x" id="scamClose" data-i18n-aria="close">×</button>
+    <button type="button" class="scam-shot" id="scamShot" data-i18n-aria="ciTakeSelfie"></button>
+    <span class="scam-sp"></span>
+  </div>
+  <label class="scam-alt"><span data-i18n="ciPhoneCam"></span><input type="file" class="ciSelfInput" accept="image/*" capture="user" data-i18n-aria="ciPhoneCam"></label>
 </div>
 
 <!-- Pop-up: no internet -->
@@ -926,6 +953,11 @@
                     'చెక్-అవుట్ తర్వాత ఈరోజు ఫారం మూసివేయబడుతుంది. ఇప్పుడు చెక్-అవుట్ చేయాలా?', 'चेक-आउट नंतर आज फॉर्म बंद होईल. आता चेक-आउट करायचे?', 'চেক-আউটের পরে আজ ফর্ম বন্ধ হবে। এখন চেক-আউট করবেন?'],
     ciNeedCheckIn: ['एंट्री भेजने से पहले चेक-इन करें।', 'Check in before sending entries.', 'ಎಂಟ್ರಿ ಕಳುಹಿಸುವ ಮೊದಲು ಚೆಕ್-ಇನ್ ಮಾಡಿ.', 'பதிவுகளை அனுப்புவதற்கு முன் செக்-இன் செய்யுங்கள்.',
                     'ఎంట్రీలు పంపే ముందు చెక్-ఇన్ చేయండి.', 'एंट्री पाठवण्यापूर्वी चेक-इन करा.', 'এন্ট্রি পাঠানোর আগে চেক-ইন করুন।'],
+    ciCamFail:     ['कैमरा नहीं खुला। ब्राउज़र में कैमरा की अनुमति (Allow) दें, या नीचे “फ़ोन का कैमरा” दबाएँ।', 'The camera did not open. Allow the camera for this site in the browser, or tap “Use phone camera” below.',
+                    'ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಿಲ್ಲ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ (Allow) ನೀಡಿ, ಅಥವಾ ಕೆಳಗೆ “ಫೋನ್ ಕ್ಯಾಮೆರಾ” ಒತ್ತಿ.', 'கேமரா திறக்கவில்லை. உலாவியில் கேமராவுக்கு அனுமதி (Allow) கொடுங்கள், அல்லது கீழே “போன் கேமரா” அழுத்தவும்.',
+                    'కెమెరా తెరుచుకోలేదు. బ్రౌజర్‌లో కెమెరాకు అనుమతి (Allow) ఇవ్వండి, లేదా క్రింద “ఫోన్ కెమెరా” నొక్కండి.', 'कॅमेरा उघडला नाही. ब्राउझरमध्ये कॅमेऱ्याला परवानगी (Allow) द्या, किंवा खाली “फोनचा कॅमेरा” दाबा.',
+                    'ক্যামেরা খোলেনি। ব্রাউজারে ক্যামেরার অনুমতি (Allow) দিন, অথবা নিচে “ফোনের ক্যামেরা” চাপুন।'],
+    ciPhoneCam:    ['फ़ोन का कैमरा इस्तेमाल करें', 'Use phone camera', 'ಫೋನ್ ಕ್ಯಾಮೆರಾ ಬಳಸಿ', 'போன் கேமராவைப் பயன்படுத்து', 'ఫోన్ కెమెరా వాడండి', 'फोनचा कॅमेरा वापरा', 'ফোনের ক্যামেরা ব্যবহার করুন'],
     ciRefreshApp:  ['ऐप रिफ़्रेश करें', 'Refresh app', 'ಆ್ಯಪ್ ರಿಫ್ರೆಶ್ ಮಾಡಿ', 'ஆப்பைப் புதுப்பிக்கவும்', 'యాప్ రిఫ్రెష్ చేయండి', 'ॲप रिफ्रेश करा', 'অ্যাপ রিফ্রেশ করুন'],
     ciAllowedTxt:  ['आज admin ने बिना चेक-इन काम की अनुमति दी है', 'Your admin allowed you to work today without check-in', 'ಇಂದು ಚೆಕ್-ಇನ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡಲು ನಿಮ್ಮ ಅಡ್ಮಿನ್ ಅನುಮತಿಸಿದ್ದಾರೆ',
                     'இன்று செக்-இன் இல்லாமல் வேலை செய்ய உங்கள் அட்மின் அனுமதித்துள்ளார்', 'ఈరోజు చెక్-ఇన్ లేకుండా పని చేయడానికి మీ అడ్మిన్ అనుమతించారు', 'आज चेक-इन शिवाय काम करण्याची परवानगी अ‍ॅडमिनने दिली आहे',
@@ -2532,26 +2564,31 @@
     box.querySelector('.ci-prev').hidden = !url;
     if (url) box.querySelector('.ci-prev img').src = url;
   }
+  /* A selfie made small (max 640 px, JPEG): from the in-app camera or a photo file */
+  function ciSelfieDraw(src, w, h, which, at) {
+    var scale = Math.min(1, 640 / Math.max(w, h));
+    var cv = document.createElement('canvas');
+    cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
+    cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
+    if (src.close) try { src.close(); } catch (e) {}
+    cio.selfie[which] = cv.toDataURL('image/jpeg', 0.8);
+    cio.selfieAt[which] = at || Date.now();
+    ciSelfShow(which);
+  }
   document.querySelectorAll('.ciSelfInput').forEach(function (inp) {
     inp.addEventListener('change', function () {
       var file = inp.files && inp.files[0];
       inp.value = '';
       if (!file) return;
-      var which = inp.closest('#ciOut') ? 'out' : 'in';
+      var which = inp.closest('#selfieCam') ? cio.camFor : (inp.closest('#ciOut') ? 'out' : 'in');
+      if (inp.closest('#selfieCam')) ciCamClose();
       if (!/^image\//.test(file.type || 'image/')) return ciStatus(which, 'err', t('notPhoto'));
       if (!isFresh(file)) return ciStatus(which, 'err', t('oldPhoto'));
       ciStatus(which, '');
       var url = URL.createObjectURL(file);
       var done = function (src, w, h) {
-        var scale = Math.min(1, 640 / Math.max(w, h));
-        var cv = document.createElement('canvas');
-        cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
-        cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
-        if (src.close) try { src.close(); } catch (e) {}
         URL.revokeObjectURL(url);
-        cio.selfie[which] = cv.toDataURL('image/jpeg', 0.8);
-        cio.selfieAt[which] = file.lastModified || Date.now();
-        ciSelfShow(which);
+        ciSelfieDraw(src, w, h, which, file.lastModified || Date.now());
       };
       var viaImg = function () {
         var img = new Image();
@@ -2563,6 +2600,49 @@
       else viaImg();
     });
   });
+  /* ── Front camera inside the app (getUserMedia). If the phone / browser can't, the phone's camera app is used. ── */
+  var CAM_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  cio.camFor = 'in'; cio.stream = null;
+  if (CAM_OK) document.querySelectorAll('#ciView .ciSelfInput').forEach(function (inp) { inp.style.pointerEvents = 'none'; inp.tabIndex = -1; });
+  ['ciInSelf', 'ciOutSelf'].forEach(function (id) {
+    var box = el(id), which = id === 'ciInSelf' ? 'in' : 'out';
+    box.querySelector('.capture').addEventListener('click', function () { if (CAM_OK) ciCamOpen(which); });
+    box.querySelector('.ci-prev .mini').addEventListener('click', function () { if (CAM_OK) ciCamOpen(which); });
+  });
+  function ciCamOpen(which) {
+    cio.camFor = which;
+    ciStatus(which, '');
+    el('scamMsg').hidden = true;
+    el('scamShot').disabled = true;
+    el('selfieCam').hidden = false;
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false })
+      .then(function (st) {
+        if (el('selfieCam').hidden) { st.getTracks().forEach(function (tr) { tr.stop(); }); return; }
+        cio.stream = st;
+        var v = el('scamVideo');
+        v.srcObject = st;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        el('scamShot').disabled = false;
+      }, function () {
+        el('scamMsg').textContent = t('ciCamFail');
+        el('scamMsg').hidden = false;                        // "Use phone camera" stays below
+      });
+  }
+  function ciCamClose() {
+    el('selfieCam').hidden = true;
+    if (cio.stream) { cio.stream.getTracks().forEach(function (tr) { tr.stop(); }); cio.stream = null; }
+    try { el('scamVideo').srcObject = null; } catch (e) {}
+  }
+  el('scamClose').addEventListener('click', ciCamClose);
+  el('scamShot').addEventListener('click', function () {
+    var v = el('scamVideo');
+    if (!v.videoWidth) return;
+    ciSelfieDraw(v, v.videoWidth, v.videoHeight, cio.camFor, Date.now());
+    ciCamClose();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !el('selfieCam').hidden) ciCamClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el('selfieCam').hidden) ciCamClose(); });
+
   function ciStatus(which, kind, text) {
     var s = el(which === 'in' ? 'ciInStatus' : 'ciOutStatus');
     s.className = 'status' + (kind ? ' show ' + kind : '');

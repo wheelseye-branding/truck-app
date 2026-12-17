@@ -1,6 +1,6 @@
 /* WheelsEye Truck Branding — keeps the app on the phone so it opens without internet.
    Change VERSION whenever index.html / config.js change, so phones pick up the new copy. */
-var VERSION = 'tb-app-v37';
+var VERSION = 'tb-app-v38';
 var SHELL = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png',
   './p/index.html', './p/manifest.json', './v/index.html', './v/manifest.json',
   './icon-paster-192.png', './icon-paster-512.png', './icon-vendor-192.png', './icon-vendor-512.png'];
