@@ -833,7 +833,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v39</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v40</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -1857,7 +1857,7 @@
         if (my !== v122.seq) return;
         v122.res = { fail: true }; v122Render();                             // no internet / old server: submit still works
       });
-    }, 600);
+    }, 400);                                                                   // asked 0.4 s after the last letter
   }
   el('v122Tick').addEventListener('change', function () {
     v122Render();
