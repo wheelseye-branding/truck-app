@@ -150,7 +150,8 @@
     .ent-tm { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
     .ent-l2 { margin-top: 6px; font-size: 0.85rem; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
     .ent-l2 b { color: var(--ink); font-weight: 700; }
-    .ent-dup { display: inline-block; margin-top: 4px; font-size: 0.75rem; font-weight: 700; color: #b45309; background: #fef3c7; border-radius: 6px; padding: 1px 6px; }
+    .ent-dup { display: inline-block; margin-top: 4px; font-size: 0.75rem; font-weight: 700; color: #991b1b; background: #fee2e2; border-radius: 6px; padding: 1px 6px; }
+    .ent-ok { display: inline-block; margin-top: 4px; font-size: 0.75rem; font-weight: 700; color: #065f46; background: #d1fae5; border-radius: 6px; padding: 1px 6px; }
     .ent-more { width: 100%; margin-top: 4px; }
     .rep-head h2 { margin: 0; font-size: 1.25rem; color: var(--brand); }
     .seg { display: flex; width: 100%; max-width: 520px; padding: 4px; margin: 14px 0 12px; border-radius: 999px; background: var(--brand-soft); }
@@ -328,6 +329,16 @@
     .hint { margin: 6px 2px 0; font-size: 0.88rem; color: var(--muted); }
     .hint.bad { color: var(--err); }
     .hint.good { color: var(--ok); }
+    /* 122-day repeat check under the vehicle number */
+    .v122 { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 0.92rem; font-weight: 600; line-height: 1.35; border: 1px solid transparent; }
+    .v122 p { margin: 0; }
+    .v122.wait { background: var(--surface); color: var(--muted); border-color: var(--line); font-weight: 500; }
+    .v122.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .v122.bad { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .v122.fail { background: var(--surface); color: var(--muted); border-color: var(--line); font-weight: 500; }
+    .v122-tick { display: flex; gap: 10px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fecaca; font-weight: 700; color: #7f1d1d; cursor: pointer; }
+    .v122-tick input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #b91c1c; }
+    button.submit.held { opacity: 0.5; filter: grayscale(1); }
 
     /* Capture box: the real camera input sits on top of it, so a tap always opens the camera */
     .capture {
@@ -701,6 +712,10 @@
                autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="HR55AB1234">
       </div>
       <p class="hint" id="vehicleHint"></p>
+      <div class="v122" id="v122" hidden>
+        <p id="v122Msg"></p>
+        <label class="v122-tick" id="v122TickRow" hidden><input type="checkbox" id="v122Tick"> <span data-i18n="v122Tick"></span></label>
+      </div>
     </div>
 
     <div class="field">
@@ -818,7 +833,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v38</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v39</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -1096,9 +1111,34 @@
     doneTitle:     ['जमा हो गया', 'Submitted', 'ಸಲ್ಲಿಸಲಾಗಿದೆ', 'சமர்ப்பிக்கப்பட்டது', 'సమర్పించబడింది', 'सबमिट झाले', 'জমা হয়েছে'],
     savedOk:       ['जानकारी सफलतापूर्वक जमा हो गई।', 'Your entry has been saved.', 'ಮಾಹಿತಿ ಯಶಸ್ವಿಯಾಗಿ ಸಲ್ಲಿಕೆಯಾಗಿದೆ.', 'தகவல் வெற்றிகரமாகச் சேமிக்கப்பட்டது.',
                     'సమాచారం విజయవంతంగా సమర్పించబడింది.', 'माहिती यशस्वीरीत्या सबमिट झाली.', 'তথ্য সফলভাবে জমা হয়েছে।'],
-    duplicateNote: ['(ध्यान दें: यह गाड़ी पिछले {h} घंटे में पहले भी जमा हो चुकी है।)', '(Note: this vehicle was already submitted in the last {h} hours.)',
-                    '(ಗಮನಿಸಿ: ಈ ವಾಹನವನ್ನು ಕಳೆದ {h} ಗಂಟೆಗಳಲ್ಲಿ ಈಗಾಗಲೇ ಸಲ್ಲಿಸಲಾಗಿದೆ.)', '(குறிப்பு: இந்த வாகனம் கடந்த {h} மணி நேரத்தில் ஏற்கனவே சமர்ப்பிக்கப்பட்டுள்ளது.)',
-                    '(గమనిక: ఈ వాహనం గత {h} గంటల్లో ఇప్పటికే సమర్పించబడింది.)', '(लक्षात घ्या: ही गाडी मागील {h} तासांत आधीच सबमिट झाली आहे.)', '(লক্ষ্য করুন: এই গাড়িটি গত {h} ঘণ্টায় আগেই জমা হয়েছে।)'],
+    duplicateNote: ['(ध्यान दें: इस गाड़ी पर {n} दिन के अंदर पहले भी पेस्टिंग हुई है — आख़िरी: {d})', '(Note: this truck already had a pasting within {n} days — last: {d})',
+                    '(ಗಮನಿಸಿ: ಈ ವಾಹನಕ್ಕೆ {n} ದಿನಗಳ ಒಳಗೆ ಈಗಾಗಲೇ ಅಂಟಿಸಲಾಗಿದೆ — ಕೊನೆಯದು: {d})', '(குறிப்பு: இந்த வாகனத்தில் {n} நாட்களுக்குள் ஏற்கனவே ஒட்டப்பட்டுள்ளது — கடைசி: {d})',
+                    '(గమనిక: ఈ వాహనానికి {n} రోజుల్లోపే అతికించారు — చివరిది: {d})', '(लक्षात घ्या: या गाडीवर {n} दिवसांच्या आत आधीच पेस्टिंग झाली आहे — शेवटची: {d})', '(লক্ষ্য করুন: এই গাড়িতে {n} দিনের মধ্যে আগেই পেস্টিং হয়েছে — শেষ: {d})'],
+    duplicateNote0: ['(ध्यान दें: इस गाड़ी पर {n} दिन के अंदर पहले भी पेस्टिंग हुई है)', '(Note: this truck already had a pasting within {n} days)',
+                    '(ಗಮನಿಸಿ: ಈ ವಾಹನಕ್ಕೆ {n} ದಿನಗಳ ಒಳಗೆ ಈಗಾಗಲೇ ಅಂಟಿಸಲಾಗಿದೆ)', '(குறிப்பு: இந்த வாகனத்தில் {n} நாட்களுக்குள் ஏற்கனவே ஒட்டப்பட்டுள்ளது)',
+                    '(గమనిక: ఈ వాహనానికి {n} రోజుల్లోపే అతికించారు)', '(लक्षात घ्या: या गाडीवर {n} दिवसांच्या आत आधीच पेस्टिंग झाली आहे)', '(লক্ষ্য করুন: এই গাড়িতে {n} দিনের মধ্যে আগেই পেস্টিং হয়েছে)'],
+    // ── 122-day repeat check (under the vehicle number, and on each entry in the report)
+    v122Checking:  ['पिछली पेस्टिंग देख रहे हैं…', 'Checking the last pasting…', 'ಹಿಂದಿನ ಅಂಟಿಸುವಿಕೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…', 'முந்தைய ஒட்டுதலைச் சரிபார்க்கிறது…', 'గత అతికింపును చూస్తోంది…', 'मागील पेस्टिंग तपासत आहे…', 'আগের পেস্টিং দেখা হচ্ছে…'],
+    v122Ok:        ['ठीक है — इस गाड़ी पर पिछले {n} दिन में कोई पेस्टिंग नहीं हुई।', 'OK — no pasting on this truck in the last {n} days.', 'ಸರಿ — ಕಳೆದ {n} ದಿನಗಳಲ್ಲಿ ಈ ವಾಹನಕ್ಕೆ ಯಾವುದೇ ಅಂಟಿಸುವಿಕೆ ಆಗಿಲ್ಲ.',
+                    'சரி — கடந்த {n} நாட்களில் இந்த வாகனத்தில் ஒட்டுதல் இல்லை.', 'సరే — గత {n} రోజుల్లో ఈ వాహనానికి అతికింపు జరగలేదు.', 'ठीक — गेल्या {n} दिवसांत या गाडीवर पेस्टिंग झालेली नाही.', 'ঠিক আছে — গত {n} দিনে এই গাড়িতে কোনো পেস্টিং হয়নি।'],
+    v122Dup:       ['डुप्लिकेट — इस गाड़ी पर आख़िरी पेस्टिंग {d} को हुई थी ({a})। {n} दिन पूरे नहीं हुए।', 'Duplicate — the last pasting on this truck was on {d} ({a}). {n} days are not over yet.',
+                    'ನಕಲು — ಈ ವಾಹನಕ್ಕೆ ಕೊನೆಯ ಅಂಟಿಸುವಿಕೆ {d} ರಂದು ಆಗಿತ್ತು ({a}). {n} ದಿನಗಳು ಪೂರ್ಣವಾಗಿಲ್ಲ.', 'நகல் — இந்த வாகனத்தில் கடைசி ஒட்டுதல் {d} அன்று ({a}). {n} நாட்கள் முடியவில்லை.',
+                    'డూప్లికేట్ — ఈ వాహనానికి చివరి అతికింపు {d} న జరిగింది ({a}). {n} రోజులు పూర్తి కాలేదు.', 'डुप्लिकेट — या गाडीवर शेवटची पेस्टिंग {d} रोजी झाली ({a}). {n} दिवस पूर्ण झाले नाहीत.', 'ডুপ্লিকেট — এই গাড়িতে শেষ পেস্টিং হয়েছিল {d} তারিখে ({a})। {n} দিন পূর্ণ হয়নি।'],
+    v122Ago:       ['{x} दिन पहले', '{x} days ago', '{x} ದಿನಗಳ ಹಿಂದೆ', '{x} நாட்களுக்கு முன்', '{x} రోజుల క్రితం', '{x} दिवसांपूर्वी', '{x} দিন আগে'],
+    v122Ago1:      ['1 दिन पहले', '1 day ago', '1 ದಿನದ ಹಿಂದೆ', '1 நாள் முன்', '1 రోజు క్రితం', '1 दिवसापूर्वी', '1 দিন আগে'],
+    v122AgoToday:  ['आज ही', 'today', 'ಇಂದೇ', 'இன்றே', 'ఈరోజే', 'आजच', 'আজই'],
+    v122Tick:      ['फिर भी एंट्री करनी है', 'Make the entry anyway', 'ಆದರೂ ಎಂಟ್ರಿ ಮಾಡಬೇಕು', 'இருந்தாலும் பதிவு செய்ய வேண்டும்', 'అయినా ఎంట్రీ చేయాలి', 'तरीही एंट्री करायची आहे', 'তবুও এন্ট্রি করতে হবে'],
+    v122TickFirst: ['इस गाड़ी पर {n} दिन के अंदर पेस्टिंग हो चुकी है। एंट्री करनी है तो ऊपर "फिर भी एंट्री करनी है" पर टिक करें।', 'This truck already had a pasting within {n} days. To submit, tick "Make the entry anyway" above.',
+                    'ಈ ವಾಹನಕ್ಕೆ {n} ದಿನಗಳ ಒಳಗೆ ಅಂಟಿಸಲಾಗಿದೆ. ಸಲ್ಲಿಸಲು ಮೇಲೆ "ಆದರೂ ಎಂಟ್ರಿ ಮಾಡಬೇಕು" ಟಿಕ್ ಮಾಡಿ.', 'இந்த வாகனத்தில் {n} நாட்களுக்குள் ஒட்டப்பட்டுள்ளது. சமர்ப்பிக்க மேலே "இருந்தாலும் பதிவு செய்ய வேண்டும்" என்பதை டிக் செய்யவும்.',
+                    'ఈ వాహనానికి {n} రోజుల్లోపే అతికించారు. సమర్పించాలంటే పైన "అయినా ఎంట్రీ చేయాలి" టిక్ చేయండి.', 'या गाडीवर {n} दिवसांच्या आत पेस्टिंग झाली आहे. सबमिट करायचे असल्यास वर "तरीही एंट्री करायची आहे" वर टिक करा.', 'এই গাড়িতে {n} দিনের মধ্যে পেস্টিং হয়েছে। জমা দিতে উপরে "তবুও এন্ট্রি করতে হবে" টিক দিন।'],
+    v122Fail:      ['अभी जाँच नहीं हो पाई — एंट्री कर सकते हैं, सेव होते समय जाँच हो जाएगी।', 'Could not check right now — you can still submit; it is checked when the entry is saved.',
+                    'ಈಗ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ — ಎಂಟ್ರಿ ಮಾಡಬಹುದು; ಉಳಿಸುವಾಗ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.', 'இப்போது சரிபார்க்க முடியவில்லை — பதிவு செய்யலாம்; சேமிக்கும்போது சரிபார்க்கப்படும்.',
+                    'ఇప్పుడు తనిఖీ కాలేదు — ఎంట్రీ చేయవచ్చు; సేవ్ చేసేటప్పుడు తనిఖీ అవుతుంది.', 'आत्ता तपासता आले नाही — एंट्री करू शकता; सेव्ह होताना तपासले जाईल.', 'এখন দেখা গেল না — এন্ট্রি করতে পারেন; সেভ করার সময় দেখা হবে।'],
+    eDup122:       ['डुप्लिकेट · पिछली पेस्टिंग {d}', 'Duplicate · last pasting {d}', 'ನಕಲು · ಹಿಂದಿನ ಅಂಟಿಸುವಿಕೆ {d}', 'நகல் · முந்தைய ஒட்டுதல் {d}', 'డూప్లికేట్ · గత అతికింపు {d}', 'डुप्लिकेट · मागील पेस्टिंग {d}', 'ডুপ্লিকেট · আগের পেস্টিং {d}'],
+    eOk122:        ['{n} दिन: ठीक', '{n} days: OK', '{n} ದಿನ: ಸರಿ', '{n} நாள்: சரி', '{n} రోజులు: సరే', '{n} दिवस: ठीक', '{n} দিন: ঠিক'],
+    v122Before:    ['{x} दिन पहले', '{x} days before', '{x} ದಿನಗಳ ಮೊದಲು', '{x} நாட்கள் முன்பு', '{x} రోజుల ముందు', '{x} दिवस आधी', '{x} দিন আগে'],
+    v122Before1:   ['1 दिन पहले', '1 day before', '1 ದಿನ ಮೊದಲು', '1 நாள் முன்பு', '1 రోజు ముందు', '1 दिवस आधी', '1 দিন আগে'],
+    v122SameDay:   ['उसी दिन', 'same day', 'ಅದೇ ದಿನ', 'அதே நாள்', 'అదే రోజు', 'त्याच दिवशी', 'একই দিনে'],
     nextTruck:     ['अगला ट्रक जमा करें', 'Submit next truck', 'ಮುಂದಿನ ಟ್ರಕ್ ಸಲ್ಲಿಸಿ', 'அடுத்த டிரக்கைச் சமர்ப்பி', 'తదుపరి ట్రక్ సమర్పించండి', 'पुढचा ट्रक सबमिट करा', 'পরের ট্রাক জমা দিন'],
     vendorPrefix:  ['वेंडर: ', 'Vendor: ', 'ವೆಂಡರ್: ', 'வெண்டர்: ', 'వెండర్: ', 'व्हेंडर: ', 'ভেন্ডর: '],
     notPhoto:      ['यह फ़ोटो नहीं है। कैमरे से ट्रक की फ़ोटो लें।', 'This is not a photo. Take a photo of the truck with the camera.',
@@ -1182,7 +1222,7 @@
     eMore:         ['और दिखाएँ ({n} और)', 'Show more ({n} more)', 'ಇನ್ನಷ್ಟು ತೋರಿಸಿ ({n})', 'மேலும் காட்டு ({n})', 'మరిన్ని చూపించు ({n})', 'आणखी दाखवा ({n})', 'আরও দেখান ({n})'],
     eNone:         ['इस समय की कोई एंट्री नहीं।', 'No entries for this period.', 'ಈ ಅವಧಿಗೆ ಯಾವುದೇ ಎಂಟ್ರಿ ಇಲ್ಲ.', 'இந்த காலத்திற்கு பதிவுகள் இல்லை.', 'ఈ కాలానికి ఎంట్రీలు లేవు.', 'या कालावधीत एंट्री नाही.', 'এই সময়ের কোনো এন্ট্রি নেই।'],
     eUpdating:     ['अपडेट हो रहा है…', 'updating…', 'ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ…', 'புதுப்பிக்கப்படுகிறது…', 'అప్‌డేట్ అవుతోంది…', 'अपडेट होत आहे…', 'আপডেট হচ্ছে…'],
-    eDup:          ['दोबारा आई गाड़ी', 'Repeat vehicle', 'ಪುನರಾವರ್ತಿತ ವಾಹನ', 'மீண்டும் வந்த வாகனம்', 'మళ్ళీ వచ్చిన వాహనం', 'पुन्हा आलेली गाडी', 'আবার আসা গাড়ি'],
+    eDup:          ['डुप्लिकेट', 'Duplicate', 'ನಕಲು', 'நகல்', 'డూప్లికేట్', 'डुप्लिकेट', 'ডুপ্লিকেট'],
     totalEntries:  ['कुल एंट्री', 'Total entries', 'ಒಟ್ಟು ಎಂಟ್ರಿಗಳು', 'மொத்த பதிவுகள்', 'మొత్తం ఎంట్రీలు', 'एकूण एंट्री', 'মোট এন্ট্রি'],
     stickerPrefix: ['स्टिकर: ', 'Sticker: ', 'ಸ್ಟಿಕ್ಕರ್: ', 'ஸ்டிக்கர்: ', 'స్టిక్కర్: ', 'स्टिकर: ', 'স্টিকার: '],
     pasterWise:    ['पेस्टर-वार', 'Paster-wise', 'ಪೇಸ್ಟರ್‌ವಾರು', 'பேஸ்டர் வாரியாக', 'పేస్టర్‌వారీ', 'पेस्टरनिहाय', 'পেস্টার অনুযায়ী'],
@@ -1238,7 +1278,7 @@
   var VIDEO_MAX_SECONDS = 20;
   var VIDEO_MAX_BYTES = 15 * 1024 * 1024;
   var MAX_FILE_AGE_MS = 3 * 60 * 1000;   // photo/video must be taken in the last 3 minutes
-  var DUPLICATE_HOURS = 24;              // same as DUPLICATE_WINDOW_HOURS in Code.gs
+  var DUP_DAYS = 122;                    // same as R122.DAYS in Code.gs (one truck = one pasting in 122 days)
 
   var VEHICLE_MAX_LEN = 20;   // mandatory, but no format rule (new trucks use temporary numbers)
 
@@ -1771,7 +1811,67 @@
     hint.className = 'hint';
     hint.textContent = t('vehicleExample');
     if (clean) setInvalid('vehicle', false);
+    v122Start(clean);
   });
+
+  /* ───── 122-day repeat check: as soon as a full vehicle number is typed, the server tells when this truck was
+     last pasted (any vendor, Small or Large). Less than 122 days → red box, and Submit waits until the paster
+     ticks "make the entry anyway". The server checks again on saving and fills "Duplicate Flag". ───── */
+  var v122 = { v: '', res: null, seq: 0, timer: null, cache: {} };
+  function v122Checkable(v) { return v.length >= 6 && /\d/.test(v) && !/^(.)\1+$/.test(v); }
+  function v122Ago(x) { return x === 0 ? t('v122AgoToday') : x === 1 ? t('v122Ago1') : t('v122Ago', { x: x }); }
+  function v122NeedsTick() {
+    if (!v122) return false;
+    var r = v122.res;
+    return !!(r && r.dup && v122.v === normaliseVehicle(el('vehicle').value) && !el('v122Tick').checked);
+  }
+  function v122Render() {
+    var box = el('v122'), row = el('v122TickRow'), r = v122.res, v = normaliseVehicle(el('vehicle').value);
+    if (link.kind !== 'p' || !v || !v122Checkable(v) || v122.v !== v) {
+      box.hidden = true; el('v122Tick').checked = false;
+    } else {
+      box.hidden = false;
+      var n = (r && r.days) || DUP_DAYS;
+      if (!r) { box.className = 'v122 wait'; el('v122Msg').textContent = t('v122Checking'); row.hidden = true; }
+      else if (r.fail) { box.className = 'v122 fail'; el('v122Msg').textContent = t('v122Fail'); row.hidden = true; }
+      else if (r.dup) { box.className = 'v122 bad'; el('v122Msg').textContent = '⚠️ ' + t('v122Dup', { d: r.last, a: v122Ago(r.ago), n: n }); row.hidden = false; }
+      else { box.className = 'v122 ok'; el('v122Msg').textContent = '✅ ' + t('v122Ok', { n: n }); row.hidden = true; }
+    }
+    el('submitBtn').classList.toggle('held', v122NeedsTick());
+  }
+  function v122Start(v) {
+    if (!v122) return;                                                       // page still starting
+    clearTimeout(v122.timer);
+    if (v122.v !== v) { v122.v = v; v122.res = v122.cache[v] || null; el('v122Tick').checked = false; v122.seq++; }
+    v122Render();
+    if (link.kind !== 'p' || !link.code || !v || !v122Checkable(v) || (v122.res && !v122.res.fail)) return;
+    var my = ++v122.seq;
+    v122.timer = setTimeout(function () {
+      if (my !== v122.seq) return;
+      if (v122.res && v122.res.fail) { v122.res = null; v122Render(); }        // tried again: "checking…"
+      api('vcheck', { code: link.code, v: v }).then(function (res) {
+        if (my !== v122.seq) return;
+        if (!res || res.skip) { v122.res = { fail: true }; return v122Render(); }
+        v122.cache[v] = res; v122.res = res; v122Render();
+      }, function () {
+        if (my !== v122.seq) return;
+        v122.res = { fail: true }; v122Render();                             // no internet / old server: submit still works
+      });
+    }, 600);
+  }
+  el('v122Tick').addEventListener('change', function () {
+    v122Render();
+    if (el('v122Tick').checked) hideStatus();
+  });
+  /* Duplicate Flag (column F) → { date, gap }: '' / -1 when the flag has none (the old 24-hour flag) */
+  function dupInfo(flag) {
+    var s = String(flag || ''), m = /last pasting (\d{2}-[A-Za-z]{3}-\d{4})/.exec(s), g = /\((\d+) days?\)/.exec(s);
+    return { date: m ? m[1] : '', gap: /\(same day\)/.test(s) ? 0 : g ? Number(g[1]) : -1 };
+  }
+  function dupNote(flag) {
+    var d = dupInfo(flag);
+    return d.date ? t('duplicateNote', { n: DUP_DAYS, d: d.date }) : t('duplicateNote0', { n: DUP_DAYS });
+  }
 
   document.querySelectorAll('input[name="stickerType"]').forEach(function (r) {
     r.addEventListener('change', function () { setInvalid('sticker', false); });
@@ -2266,6 +2366,13 @@
     if (!ok) return;
     var vehicle = ok.vehicle;
 
+    // 122-day repeat: the paster must tick "make the entry anyway" first
+    if (v122NeedsTick()) {
+      showStatus('err', t('v122TickFirst', { n: (v122.res && v122.res.days) || DUP_DAYS }));
+      el('v122').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
     // Location is off → pop-up, nothing is sent
     if (link.locationRequired && !state.photoLoc) {
       hideStatus();
@@ -2280,6 +2387,7 @@
       accessCode: link.code,
       stickerType: ok.stickerType,
       vehicleNumber: vehicle,
+      dupOk: v122.res && v122.res.dup && v122.v === vehicle && el('v122Tick').checked ? 1 : 0,   // ticked "make the entry anyway"
       photoData: state.photoData,
       videoData: state.videoData,
       location: state.photoLoc ? {
@@ -2327,7 +2435,7 @@
       hideStatus();
       if (cio.ci && cio.ci.on && !(res && res.repeated)) { cio.ci.entries = (cio.ci.entries || 0) + 1; profRender(); }
       showDone(vehicle, (res && res.vendor) || link.vendor,
-        t('savedOk') + (res && res.duplicate ? ' ' + t('duplicateNote', { h: DUPLICATE_HOURS }) : ''), false);
+        t('savedOk') + (res && res.duplicate ? ' ' + dupNote(res.duplicate) : ''), false);
       loadReport();
     }, function (err) {
       setBusy(false);
@@ -2470,6 +2578,7 @@
 
   function resetForm() {
     state.entryId = '';
+    v122.cache = {}; v122.v = ''; v122.res = null; el('v122Tick').checked = false;
     document.querySelectorAll('input[name="stickerType"]').forEach(function (r) { r.checked = false; });
     el('vehicle').value = '';
     el('vehicle').dispatchEvent(new Event('input'));
@@ -2964,7 +3073,12 @@
     if (link.kind === 'v' && r.paster) { var b = mspan(r.paster); b.style.fontWeight = '700'; b.style.color = 'var(--ink)'; l2.appendChild(b); }
     l2.appendChild(document.createTextNode([r.sticker, [r.city, r.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')));
     info.appendChild(top); info.appendChild(l2);
-    if (r.duplicate) { var dp = document.createElement('span'); dp.className = 'ent-dup'; dp.textContent = t('eDup'); info.appendChild(dp); }
+    var dp = document.createElement('span'), di = dupInfo(r.duplicate);         // 122-day status of this entry
+    if (r.duplicate) {
+      dp.className = 'ent-dup';
+      dp.textContent = '⚠️ ' + (di.date ? t('eDup122', { d: di.date }) + (di.gap === 0 ? ' · ' + t('v122SameDay') : di.gap === 1 ? ' · ' + t('v122Before1') : di.gap > 1 ? ' · ' + t('v122Before', { x: di.gap }) : '') : t('eDup'));
+    } else { dp.className = 'ent-ok'; dp.textContent = '✅ ' + t('eOk122', { n: DUP_DAYS }); }
+    info.appendChild(dp);
     c.appendChild(ph); c.appendChild(info);
     c.addEventListener('click', function () { openPhoto(ent.rows, i); });
     return c;
@@ -3134,7 +3248,7 @@
           }
           cells.push(hEl('td', {}, [pb || '—']));
           cells.push(hEl('td', {}, [r.video ? hEl('a', { href: r.video, target: '_blank', rel: 'noopener', text: t('colVideo') }) : '—']));
-          cells.push(hEl('td', { text: r.duplicate ? t('yes') : '' }));
+          cells.push(hEl('td', { text: r.duplicate ? t('yes') + (dupInfo(r.duplicate).date ? ' · ' + dupInfo(r.duplicate).date : '') : '' }));
           body.appendChild(hEl('tr', {}, cells));
         });
         tbl.appendChild(body);
