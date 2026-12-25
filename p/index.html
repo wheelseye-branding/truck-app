@@ -834,7 +834,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v42</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v43</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -3092,7 +3092,7 @@
     var dp = document.createElement('span'), di = dupInfo(r.duplicate);         // 122-day status of this entry
     if (r.duplicate) {
       dp.className = 'ent-dup';
-      dp.textContent = '⚠️ ' + (di.date ? t('eDup122', { d: di.date }) + (di.gap === 0 ? ' · ' + t('v122SameDay') : di.gap === 1 ? ' · ' + t('v122Before1') : di.gap > 1 ? ' · ' + t('v122Before', { x: di.gap }) : '') : t('eDup'));
+      dp.textContent = '⚠️ ' + (di.date ? t('eDup122', { d: di.date }) : t('eDup'));   // date only, no day count (pasters are told 120 days)
     } else { dp.className = 'ent-ok'; dp.textContent = '✅ ' + t('eOk122', { n: SHOW_DAYS }); }
     info.appendChild(dp);
     c.appendChild(ph); c.appendChild(info);
