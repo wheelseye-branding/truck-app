@@ -510,6 +510,16 @@
     #appView.ci-lock .pane-tabs, #appView.ci-lock #reportPane { display: none !important; }
     #appView.ci-lock #formPane { display: block !important; }
     @media (min-width: 1000px) { #appView.paster-mode.ci-lock .layout { grid-template-columns: minmax(340px, 520px); justify-content: center; } }
+    /* Computer: the truck photo only from the camera inside the app (webcam) — no file, no gallery, no video file */
+    #appView.pc-cam .photoInput, #appView.pc-cam .videoInput, #appView.pc-cam .ciSelfInput { display: none !important; }
+    #appView.pc-cam #videoOpen, #appView.pc-cam #videoDone { display: none !important; }
+    .pc-vnote { display: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa; font-size: 0.9rem; color: #9a3412; }
+    #appView.pc-cam .pc-vnote { display: block; }
+    #appView.pc-cam #photoOpen { border-color: #fdba74; background: #fff7ed; }
+    #appView.pc-cam #photoOpen .sub { color: #9a3412; }
+    .scam.pc .scam-alt { display: none !important; }
+    .scam.truck video { transform: none; object-fit: contain; }
+    .scam.truck .scam-ring { border-radius: 16px; width: 86vmin; height: 58vmin; }
     #ciView header h1 { margin-bottom: 4px; }
     .ci-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
     .ci-sum div { background: var(--surface); border-radius: 12px; padding: 10px 6px; text-align: center; }
@@ -749,6 +759,7 @@
         <span class="sub" data-i18n="videoTip"></span>
         <input type="file" class="videoInput" accept="video/*" capture="environment" data-i18n-aria="recordVideo">
       </div>
+      <p class="pc-vnote" data-i18n="pcNoVideo"></p>
       <div id="videoDone" hidden>
         <div class="preview"><video id="videoPreview" controls playsinline muted></video></div>
         <div class="row-actions">
@@ -833,7 +844,7 @@
   </div><!-- /layout -->
   </div><!-- /appView -->
 
-  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v43</span></p>
+  <p class="foot">WheelsEye · Truck Branding Programme · <span id="appVer">v45</span></p>
 </main>
 
 <!-- Pop-up: location is off -->
@@ -1144,6 +1155,10 @@
                     'ಈಗ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ — ಎಂಟ್ರಿ ಮಾಡಬಹುದು; ಉಳಿಸುವಾಗ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.', 'இப்போது சரிபார்க்க முடியவில்லை — பதிவு செய்யலாம்; சேமிக்கும்போது சரிபார்க்கப்படும்.',
                     'ఇప్పుడు తనిఖీ కాలేదు — ఎంట్రీ చేయవచ్చు; సేవ్ చేసేటప్పుడు తనిఖీ అవుతుంది.', 'आत्ता तपासता आले नाही — एंट्री करू शकता; सेव्ह होताना तपासले जाईल.', 'এখন দেখা গেল না — এন্ট্রি করতে পারেন; সেভ করার সময় দেখা হবে।'],
     eDup122:       ['डुप्लिकेट · पिछली पेस्टिंग {d}', 'Duplicate · last pasting {d}', 'ನಕಲು · ಹಿಂದಿನ ಅಂಟಿಸುವಿಕೆ {d}', 'நகல் · முந்தைய ஒட்டுதல் {d}', 'డూప్లికేట్ · గత అతికింపు {d}', 'डुप्लिकेट · मागील पेस्टिंग {d}', 'ডুপ্লিকেট · আগের পেস্টিং {d}'],
+    pcCamOpen:     ['वेबकैम से फ़ोटो लें', 'Take photo with webcam', 'ವೆಬ್‌ಕ್ಯಾಮ್‌ನಿಂದ ಫೋಟೋ ತೆಗೆಯಿರಿ', 'வெப்கேமில் புகைப்படம் எடு', 'వెబ్‌క్యామ్‌తో ఫోటో తీయండి', 'वेबकॅमने फोटो घ्या', 'ওয়েবক্যাম দিয়ে ছবি তুলুন'],
+    pcCamSub:      ['कंप्यूटर पर फ़ाइल से फ़ोटो नहीं डाल सकते — सिर्फ़ कैमरे से', 'On a computer a photo can\'t be added from a file — only from the camera', 'ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಫೈಲ್‌ನಿಂದ ಫೋಟೋ ಹಾಕಲು ಸಾಧ್ಯವಿಲ್ಲ — ಕ್ಯಾಮೆರಾದಿಂದ ಮಾತ್ರ', 'கணினியில் கோப்பிலிருந்து புகைப்படம் சேர்க்க முடியாது — கேமராவில் மட்டும்', 'కంప్యూటర్‌లో ఫైల్ నుండి ఫోటో పెట్టలేరు — కెమెరాతో మాత్రమే', 'संगणकावर फाइलमधून फोटो टाकता येत नाही — फक्त कॅमेऱ्याने', 'কম্পিউটারে ফাইল থেকে ছবি দেওয়া যাবে না — শুধু ক্যামেরা দিয়ে'],
+    pcCamFail:     ['कैमरा नहीं खुला। ब्राउज़र में कैमरा की अनुमति (Allow) दें, या फ़ोन से फ़ॉर्म भरें।', 'The camera did not open. Allow the camera in the browser, or fill the form on a phone.', 'ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಿಲ್ಲ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ (Allow) ನೀಡಿ, ಅಥವಾ ಫೋನ್‌ನಿಂದ ಫಾರ್ಮ್ ತುಂಬಿ.', 'கேமரா திறக்கவில்லை. உலாவியில் கேமராவுக்கு அனுமதி (Allow) கொடுங்கள், அல்லது ஃபோனில் படிவத்தை நிரப்புங்கள்.', 'కెమెరా తెరుచుకోలేదు. బ్రౌజర్‌లో కెమెరాకు అనుమతి (Allow) ఇవ్వండి, లేదా ఫోన్ నుండి ఫారమ్ నింపండి.', 'कॅमेरा उघडला नाही. ब्राउझरमध्ये कॅमेऱ्याला परवानगी (Allow) द्या, किंवा फोनवरून फॉर्म भरा.', 'ক্যামেরা খুলল না। ব্রাউজারে ক্যামেরার অনুমতি (Allow) দিন, অথবা ফোন থেকে ফর্ম পূরণ করুন।'],
+    pcNoVideo:     ['💻 कंप्यूटर से वीडियो नहीं डाल सकते — वीडियो सिर्फ़ फ़ोन से।', '💻 Video can\'t be added from a computer — only from a phone.', '💻 ಕಂಪ್ಯೂಟರ್‌ನಿಂದ ವೀಡಿಯೊ ಹಾಕಲು ಸಾಧ್ಯವಿಲ್ಲ — ಫೋನ್‌ನಿಂದ ಮಾತ್ರ.', '💻 கணினியிலிருந்து வீடியோ சேர்க்க முடியாது — ஃபோனில் மட்டும்.', '💻 కంప్యూటర్ నుండి వీడియో పెట్టలేరు — ఫోన్ నుండి మాత్రమే.', '💻 संगणकावरून व्हिडिओ टाकता येत नाही — फक्त फोनवरून.', '💻 কম্পিউটার থেকে ভিডিও দেওয়া যাবে না — শুধু ফোন থেকে।'],
     eOk122:        ['{n} दिन: ठीक', '{n} days: OK', '{n} ದಿನ: ಸರಿ', '{n} நாள்: சரி', '{n} రోజులు: సరే', '{n} दिवस: ठीक', '{n} দিন: ঠিক'],
     v122Before:    ['{x} दिन पहले', '{x} days before', '{x} ದಿನಗಳ ಮೊದಲು', '{x} நாட்கள் முன்பு', '{x} రోజుల ముందు', '{x} दिवस आधी', '{x} দিন আগে'],
     v122Before1:   ['1 दिन पहले', '1 day before', '1 ದಿನ ಮೊದಲು', '1 நாள் முன்பு', '1 రోజు ముందు', '1 दिवस आधी', '1 দিন আগে'],
@@ -1797,6 +1812,9 @@
     el('adminNote').hidden = !link.filledBy;
     if (link.filledBy) el('adminNote').textContent = t('adminFill', { admin: link.filledBy });
     app.className = 'paster-mode';
+    // Computer → the truck photo only from the webcam inside the app. A Super Admin in Admin mode keeps the file picker.
+    link.pc = res.pcBlock !== false && isComputer() && !link.filledBy;
+    if (link.pc) pcCamSetup();
     el('whoVendor').textContent = res.vendor || '—';
     el('whoEmail').textContent = res.email;
     ciApply(res.ci);
@@ -1807,6 +1825,66 @@
     if (window.matchMedia('(min-width: 1000px)').matches) loadReport();
     updatePending();
     flushQueue();
+  }
+
+  /* ───── Computer: the truck photo only from the camera inside the app (webcam) ─────
+     On a computer the photo box opens the webcam here in the page: no file picker, no gallery, no drag-and-drop,
+     no video file. Phones are not touched. A Super Admin in Admin mode keeps the file picker. */
+  function isComputer() {
+    try {
+      var ua = navigator.userAgent || '';
+      if (navigator.userAgentData && navigator.userAgentData.mobile === true) return false;
+      if (/Android|iPhone|iPad|iPod|Mobile|Tablet|KaiOS|HarmonyOS|Opera Mini/i.test(ua)) return false;
+      if (navigator.maxTouchPoints > 0 && window.matchMedia && matchMedia('(pointer: coarse)').matches) return false;   // touch screen
+      if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return false;          // iPad asking for the desktop site
+      return true;
+    } catch (e) { return false; }                                                    // unsure → phone (never stop a phone)
+  }
+  function pcCamSetup() {
+    el('appView').classList.add('pc-cam');
+    el('selfieCam').classList.add('pc');
+    document.querySelectorAll('.photoInput, .videoInput, .ciSelfInput').forEach(function (inp) { inp.disabled = true; inp.tabIndex = -1; });
+    var pb = el('photoOpen'), s1 = pb.querySelector('strong'), s2 = pb.querySelector('.sub');
+    s1.setAttribute('data-i18n', 'pcCamOpen'); s1.textContent = t('pcCamOpen');
+    s2.setAttribute('data-i18n', 'pcCamSub'); s2.textContent = t('pcCamSub');
+    if (pcCamSetup.done) return;
+    pcCamSetup.done = true;
+    pb.addEventListener('click', pcCamOpen);
+    el('photoDone').querySelector('.row-actions .mini').addEventListener('click', pcCamOpen);
+  }
+  function pcCamOpen() {
+    if (!link.pc) return;
+    hideStatus();
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return showStatus('err', t('pcCamFail'));
+    cio.camFor = 'truck';
+    el('selfieCam').classList.add('truck');
+    el('scamMsg').hidden = true;
+    el('scamShot').disabled = true;
+    el('selfieCam').hidden = false;
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
+      .then(function (st) {
+        if (el('selfieCam').hidden) { st.getTracks().forEach(function (tr) { tr.stop(); }); return; }
+        cio.stream = st;
+        var v = el('scamVideo');
+        v.srcObject = st;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        el('scamShot').disabled = false;
+      }, function () {
+        el('scamMsg').textContent = t('pcCamFail');
+        el('scamMsg').hidden = false;
+      });
+  }
+  function pcCamShot(v) {
+    var c = document.createElement('canvas');
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    c.toBlob(function (b) {
+      if (!b) return showStatus('err', t('pcCamFail'));
+      var f;
+      try { f = new File([b], 'webcam.jpg', { type: 'image/jpeg', lastModified: Date.now() }); }
+      catch (e) { f = b; try { f.lastModified = Date.now(); } catch (e2) {} }
+      handlePhoto(f, 'webcam');
+    }, 'image/jpeg', 0.92);
   }
 
   /* ───── Vehicle number ───── */
@@ -2148,7 +2226,9 @@
     });
   });
 
-  function handlePhoto(file) {
+  function handlePhoto(file, src) {
+    if (link.pc && src !== 'webcam') return showStatus('err', t('pcCamSub'));   // computer: never a file
+    state.photoSrc = src || 'camera';
     if (!/^image\//.test(file.type || 'image/')) return showStatus('err', t('notPhoto'));
     if (!isFresh(file)) return showStatus('err', t('oldPhoto'));
     // Show the photo straight away; the stamped copy replaces it a moment later
@@ -2282,6 +2362,7 @@
   }
 
   function handleVideo(file) {
+    if (link.pc) return showStatus('err', t('pcNoVideo'));        // computer: no video file
     if (!/^video\//.test(file.type || 'video/')) return showStatus('err', t('notVideo'));
     if (!isFresh(file)) return showStatus('err', t('oldVideo'));
     if (file.size > VIDEO_MAX_BYTES) return showStatus('err', t('videoTooBig'));
@@ -2398,6 +2479,8 @@
     var entry = {
       entryId: state.entryId || (state.entryId = newId()),      // same photo → same ID, so a retry is never saved twice
       ci: 1,                                                     // this app knows check-in (the server checks it only for such apps)
+      dev: isComputer() ? 'pc' : 'phone',                         // computer + photo not from the webcam → the server refuses
+      src: state.photoSrc || '',                                   // 'webcam' (computer) / 'camera' (phone)
       capturedAt: state.photoTime || Date.now(),
       accessCode: link.code,
       stickerType: ok.stickerType,
@@ -2748,12 +2831,14 @@
         var p = v.play(); if (p && p.catch) p.catch(function () {});
         el('scamShot').disabled = false;
       }, function () {
-        el('scamMsg').textContent = t('ciCamFail');
+        el('scamMsg').textContent = t(link.pc ? 'pcCamFail' : 'ciCamFail');   // computer: no "use phone camera" below
         el('scamMsg').hidden = false;                        // "Use phone camera" stays below
       });
   }
   function ciCamClose() {
     el('selfieCam').hidden = true;
+    el('selfieCam').classList.remove('truck');
+    if (cio.camFor === 'truck') cio.camFor = 'in';
     if (cio.stream) { cio.stream.getTracks().forEach(function (tr) { tr.stop(); }); cio.stream = null; }
     try { el('scamVideo').srcObject = null; } catch (e) {}
   }
@@ -2761,6 +2846,7 @@
   el('scamShot').addEventListener('click', function () {
     var v = el('scamVideo');
     if (!v.videoWidth) return;
+    if (cio.camFor === 'truck') { pcCamShot(v); ciCamClose(); return; }   // computer: truck photo from the webcam
     ciSelfieDraw(v, v.videoWidth, v.videoHeight, cio.camFor, Date.now());
     ciCamClose();
   });
